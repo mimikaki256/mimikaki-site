@@ -133,7 +133,21 @@ def card(p, cats, small=False):
     return f'<a class="pcard" href="/{quote(p["slug"])}/">{img}<div class="pb">{chip}<h3>{e(p["title"])}</h3><time datetime="{p["date"][:10]}">{ymd(p["date"])}</time></div></a>'
 
 
+PREFIX = ''
+
+
+def prefixed(s):
+    """仮のURL（https://ユーザー名.github.io/mimikaki-site/）で見るときだけ、/ で始まるリンクの前に置く。"""
+    if not PREFIX:
+        return s
+    s = re.sub(r'((?:href|src|action)=")/(?!/)', r'\1' + PREFIX + '/', s)
+    s = re.sub(r'(srcset="[^"]*")', lambda m: re.sub(r'(^srcset="|,\s*)/(?!/)', lambda n: n.group(1) + PREFIX + '/', m.group(1)), s)
+    return s
+
+
 def write(path, s):
+    if path.endswith('.html'):
+        s = prefixed(s)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(s)
@@ -149,9 +163,10 @@ def author_box():
 
 
 def build(now, include_all=False):
-    global VER
+    global VER, PREFIX
     VER = asset_ver()
     site, posts, pages = load()
+    PREFIX = site.get('path_prefix', '').rstrip('/')
     cats = {c['slug']: c for c in site['categories']}
     live = [p for p in posts if include_all or jdate(p['date']) <= now]
     live.sort(key=lambda p: p['date'], reverse=True)
@@ -295,7 +310,8 @@ def build(now, include_all=False):
     write('sitemap.xml', sm)
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
     write('ads.txt', 'google.com, pub-8281951139160260, DIRECT, f08c47fec0942fa0\n')
-    write('CNAME', 'mimikaki.org\n')
+    if not PREFIX:
+        write('CNAME', 'mimikaki.org\n')
     write('.nojekyll', '')
     return len(live), len(pages)
 
