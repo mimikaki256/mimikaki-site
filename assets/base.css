@@ -136,3 +136,41 @@ footer.site .logo.sm .ttl{font-size:15px}
   .author{padding:14px}.author img{width:64px;height:64px}
   .lhead{padding:14px}.lhead h1{font-size:20px}
 }
+
+/* ヘッダーの検索 */
+.hsearch{margin-left:auto;display:flex;align-items:center;background:#f6f8f7;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 12px;width:240px}
+.hsearch input{border:0;background:transparent;font:inherit;font-size:13.5px;width:100%;padding:6px 0;outline:none;color:var(--ink)}
+.hsearch button{border:0;background:transparent;color:var(--brand);display:grid;place-items:center;width:30px;height:30px;cursor:pointer;border-radius:50%}
+.hsearch:focus-within{border-color:var(--brand);background:#fff}
+
+/* 目次 */
+.toc{background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 22px}
+.toc summary{font-weight:900;cursor:pointer;color:var(--brand-d);font-size:15px}
+.toc ol{margin:10px 0 2px;padding-left:1.5em;font-size:14.5px;line-height:1.7}
+.toc li{margin:4px 0}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--brand);text-decoration:underline}
+.entry-content h2[id]{scroll-margin-top:12px}
+
+/* 記事一覧の検索・絞り込み */
+.finder{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 18px;box-shadow:var(--shadow)}
+.fsearch{display:flex;align-items:center;gap:8px;border:1.5px solid var(--brand-100);border-radius:12px;padding:0 12px;color:var(--brand);background:#fbfdfc}
+.fsearch:focus-within{border-color:var(--brand)}
+.fsearch input{border:0;outline:none;background:transparent;font:inherit;font-size:16px;padding:11px 0;width:100%;color:var(--ink)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.fchip{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:999px;padding:5px 12px;cursor:pointer}
+.fchip span{font-weight:400;color:var(--muted);margin-left:5px;font-size:12px}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.fchip.on span{color:#d9eee7}
+.fbar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.fbar select{font:inherit;font-size:13.5px;border:1px solid var(--line2);border-radius:8px;padding:4px 8px;background:#fff;color:var(--ink)}
+.qlinks{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.qlinks span{color:var(--muted)}
+.qlink{font-weight:700;text-decoration:none}
+.pcard[hidden]{display:none}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+
+@media(max-width:560px){
+  .hsearch{width:auto;flex:1;max-width:180px}
+  .hsearch input{font-size:16px}
+}

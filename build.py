@@ -21,7 +21,7 @@ HUBS = [('covered-call-matome', 'カバードコール', 'カバードコール�
         ('fire-matome', 'FIRE・取り崩し', 'FIRE・取り崩しのまとめ', '必要な資金、暴落への備え、4％ルールと定期売却。')]
 CAT_ICON = {'nisa': 'N', '投資信託・etf': '投', '節約・家計管理': '家', '投資の基礎知識': '基', 'dividend': '配', 'fire': 'F'}
 CAT_ORDER = ['nisa', '投資信託・etf', 'dividend', 'fire', '投資の基礎知識', '節約・家計管理']
-FOOT = [('profile', '運営者プロフィール'), ('サイトマップ', 'サイトマップ'), ('disclaimer', '免責事項'), ('editorial-policy', '編集方針'),
+FOOT = [('profile', '運営者プロフィール'), ('articles', '記事一覧'), ('サイトマップ', 'サイトマップ'), ('disclaimer', '免責事項'), ('editorial-policy', '編集方針'),
         ('privacy-policy-2', 'プライバシーポリシー'), ('terms', '利用規約'), ('contact', 'お問い合わせ')]
 
 e = lambda s: html.escape(s or '', quote=True)
@@ -63,7 +63,8 @@ VER = None
 
 def head(title, desc, canon, og_type='website', image=None, jsonld=None, noindex=False, extra=''):
     img = image or f'{BASE}/wp-content/uploads/2026/11/bd4e07dd278eca3752304d284dd7cecf.png'
-    ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (jsonld or []))
+    noindex = noindex or bool(PREFIX)  # 確認用のURL（github.io）は検索に出さない
+    ld =''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (jsonld or []))
     return f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -82,6 +83,10 @@ def head(title, desc, canon, og_type='website', image=None, jsonld=None, noindex
 <meta property="og:url" content="{e(canon)}">
 <meta property="og:image" content="{e(img)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{e(img)}">
+<link rel="alternate" type="application/rss+xml" title="{SITE}" href="{BASE}/feed.xml">
 <link rel="icon" href="/wp-content/uploads/2026/11/cropped-bd4e07dd278eca3752304d284dd7cecf-32x32.png" sizes="32x32">
 <link rel="icon" href="/wp-content/uploads/2026/11/cropped-bd4e07dd278eca3752304d284dd7cecf-192x192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/wp-content/uploads/2026/11/cropped-bd4e07dd278eca3752304d284dd7cecf-180x180.png">
@@ -100,7 +105,7 @@ def header(site, active=None):
     return f'''<header class="site">
   <div class="bar">
     <a href="/" class="logo"><span class="mark" aria-hidden="true">¥</span><span class="ttl">{SITE}<small>{TAG}</small></span></a>
-    <a href="/profile/" class="about">運営者プロフィール</a>
+    <form class="hsearch" action="/articles/" method="get" role="search"><input type="search" name="q" placeholder="記事を探す" aria-label="記事を探す"><button type="submit" aria-label="検索"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
   </div>
   <nav class="gnav" aria-label="メニュー"><span class="lbl">まとめ</span>{hubs}<span class="sep" aria-hidden="true"></span>{cl}</nav>
 </header>
@@ -125,9 +130,71 @@ document.querySelectorAll('.entry-content table').forEach(function(t){{var p=t.p
 '''
 
 
+def webp(u):
+    """PNG・JPEG に軽い WebP（optimize_images.py で作ったもの）があれば、そちらのURLにする。"""
+    def sub(m):
+        path = m.group(2)
+        w = re.sub(r'\.(png|jpe?g)$', '.webp', path, flags=re.I)
+        return m.group(1) + w if w != path and os.path.isfile(os.path.join(ROOT, 'public', w.lstrip('/'))) else m.group(0)
+    return re.sub(r'((?:https?://mimikaki\.org)?)(/wp-content/uploads/[^"\'\s,)<>?]+\.(?:png|jpe?g))', sub, u, flags=re.I)
+
+
+IMG_DIM = {}
+
+
+def dims(path):
+    f = os.path.join(ROOT, 'public', path.lstrip('/'))
+    if f not in IMG_DIM:
+        try:
+            from PIL import Image
+            IMG_DIM[f] = Image.open(f).size
+        except Exception:
+            IMG_DIM[f] = None
+    return IMG_DIM[f]
+
+
+def enhance(body):
+    """本文の画像を軽く・遅延読み込みにし、H2に目次用のidをつける。(本文, 目次の項目) を返す。"""
+    def img(m):
+        t = m.group(0)
+        src = re.search(r'src="(?:https?://mimikaki\.org)?(/wp-content/uploads/[^"]+)"', t)
+        if src and not re.search(r'\swidth=', t):
+            d = dims(src.group(1))
+            if d:
+                t = t.replace('<img ', f'<img width="{d[0]}" height="{d[1]}" ', 1)
+        if 'loading=' not in t:
+            t = t.replace('<img ', '<img loading="lazy" ', 1)
+        if 'decoding=' not in t:
+            t = t.replace('<img ', '<img decoding="async" ', 1)
+        return t
+    body = re.sub(r'<img\b[^>]*>', img, body)
+    body = webp(body)
+    toc = []
+
+    def h2(m):
+        attrs, inner = m.group(1), m.group(2)
+        text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', inner))).strip()
+        if not text:
+            return m.group(0)
+        hid = f'sec{len(toc) + 1}'
+        toc.append((hid, text))
+        if ' id=' in attrs:
+            return m.group(0)
+        return f'<h2 id="{hid}"{attrs}>{inner}</h2>'
+    body = re.sub(r'<h2\b([^>]*)>(.*?)</h2>', h2, body, flags=re.S)
+    return body, toc
+
+
+def toc_html(toc):
+    if len(toc) < 3:
+        return ''
+    items = ''.join(f'<li><a href="#{h}">{e(t)}</a></li>' for h, t in toc)
+    return f'<nav class="toc" aria-label="目次"><details open><summary>この記事の目次</summary><ol>{items}</ol></details></nav>'
+
+
 def card(p, cats, small=False):
     f = p.get('featured') or {}
-    img = f'<img src="{e(f.get("card") or f.get("src"))}" alt="" width="768" height="432" loading="lazy">' if f else '<div class="noimg"></div>'
+    img = f'<img src="{e(webp(f.get("card") or f.get("src")))}" alt="" width="768" height="432" loading="lazy" decoding="async">' if f else '<div class="noimg"></div>'
     c = p['categories'][0] if p['categories'] else None
     chip = f'<span class="chip">{e(cats[c]["name"])}</span>' if c in cats else ''
     return f'<a class="pcard" href="/{quote(p["slug"])}/">{img}<div class="pb">{chip}<h3>{e(p["title"])}</h3><time datetime="{p["date"][:10]}">{ymd(p["date"])}</time></div></a>'
@@ -179,7 +246,13 @@ def build(now, include_all=False):
     css = ''.join(open(f, encoding='utf-8').read() + '\n' for f in [os.path.join(ROOT, 'assets', n) for n in ('base.css', 'wp-blocks.css', 'article-legacy.css', 'article.css')])
     open(os.path.join(OUT, 'assets/site.css'), 'w', encoding='utf-8').write(css)
 
-    org = {'@type': 'Person', 'name': '投資夫婦', 'url': f'{BASE}/profile/'}
+    org = {'@type': 'Person', 'name': '投資夫婦', 'url': f'{BASE}/profile/', 'description': '投資歴11年・FP2級・AFPの夫婦。投資信託の長期積立が中心。',
+           'image': f'{BASE}/wp-content/uploads/2026/11/couple-avatar-240.webp', 'knowsAbout': ['新NISA', '投資信託', 'ETF', 'カバードコール', 'FIRE', '家計管理']}
+    publisher = {'@type': 'Organization', 'name': SITE, 'url': BASE + '/',
+                 'logo': {'@type': 'ImageObject', 'url': f'{BASE}/wp-content/uploads/2026/11/cropped-bd4e07dd278eca3752304d284dd7cecf-192x192.png', 'width': 192, 'height': 192}}
+    def crumbs_ld(crumbs):
+        return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': n + 1, 'name': a, 'item': b} for n, (a, b) in enumerate(crumbs)]}
 
     # 記事
     for i, p in enumerate(live):
@@ -189,7 +262,8 @@ def build(now, include_all=False):
         crumbs = [('ホーム', BASE + '/')] + ([(cat['name'], caturl(cat['slug']))] if cat else []) + [(p['title'], canon)]
         ld = [{'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'], 'description': p['description'],
                'datePublished': jdate(p['date']).isoformat(), 'dateModified': jdate(p['modified']).isoformat(),
-               'mainEntityOfPage': canon, 'author': org, 'publisher': {'@type': 'Organization', 'name': SITE, 'url': BASE + '/'},
+               'mainEntityOfPage': canon, 'author': org, 'publisher': publisher, 'inLanguage': 'ja',
+               **({'articleSection': cat['name']} if cat else {}),
                **({'image': img} if img else {})},
               {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                   {'@type': 'ListItem', 'position': n + 1, 'name': a, 'item': b} for n, (a, b) in enumerate(crumbs)]}]
@@ -200,7 +274,8 @@ def build(now, include_all=False):
         newer = live[i - 1] if i > 0 else None
         older = live[i + 1] if i + 1 < len(live) else None
         fi = p.get('featured')
-        hero = f'<img class="eyecatch" src="{e(fi["src"])}" alt="{e(fi.get("alt") or p["title"])}" width="{fi["w"] or 1672}" height="{fi["h"] or 941}" fetchpriority="high">' if fi else ''
+        pbody, toc = enhance(p['body'])
+        hero = f'<img class="eyecatch" src="{e(webp(fi["src"]))}" alt="{e(fi.get("alt") or p["title"])}" width="{fi["w"] or 1672}" height="{fi["h"] or 941}" fetchpriority="high">' if fi else ''
         upd = f'<span>更新日 <time datetime="{p["modified"][:10]}">{ymd(p["modified"])}</time></span>' if p['modified'][:10] > p['date'][:10] else ''
         pn = ''.join([f'<a class="pn prev" href="/{quote(older["slug"])}/"><small>前の記事</small>{e(older["title"])}</a>' if older else '<span></span>',
                       f'<a class="pn next" href="/{quote(newer["slug"])}/"><small>次の記事</small>{e(newer["title"])}</a>' if newer else '<span></span>'])
@@ -212,8 +287,9 @@ def build(now, include_all=False):
 <h1 class="entry-title">{e(p['title'])}</h1>
 <p class="dates"><span>公開日 <time datetime="{p['date'][:10]}">{ymd(p['date'])}</time></span>{upd}</p></header>
 {hero}
+{toc_html(toc)}
 <div class="entry-content">
-{p['body']}
+{pbody}
 </div>
 </article>
 {author_box()}
@@ -221,7 +297,8 @@ def build(now, include_all=False):
 <section class="related"><h2 class="sec">関連する記事</h2><div class="pgrid">{''.join(card(q, cats) for q in rel)}</div></section>
 </main>
 {footer()}'''
-        write(f'{p["slug"]}/index.html', head(p.get('head_title') or p['title'], p['description'], canon, 'article', img, ld) + body)
+        times = f'<meta property="article:published_time" content="{jdate(p["date"]).isoformat()}">\n<meta property="article:modified_time" content="{jdate(p["modified"]).isoformat()}">\n'
+        write(f'{p["slug"]}/index.html', head(p.get('head_title') or p['title'], p['description'], canon, 'article', img, ld, extra=times) + body)
 
     # 固定ページ
     for p in pages:
@@ -231,9 +308,11 @@ def build(now, include_all=False):
             content = sitemap_html(live, site, cats)
         if p['slug'] == 'contact':
             content = contact_html(site)
+        content, _ = enhance(content)
         crumbs = [('ホーム', BASE + '/'), (p['title'], canon)]
-        ld = [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': n + 1, 'name': a, 'item': b} for n, (a, b) in enumerate(crumbs)]}]
+        ld = [crumbs_ld(crumbs)]
+        if p['slug'] == 'profile':
+            ld.append({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': canon, 'mainEntity': org})
         body = f'''<body class="page">
 {header(site, p['slug'])}<main class="wrap narrow">
 <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a></nav>
@@ -256,15 +335,21 @@ def build(now, include_all=False):
 <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a></nav>
 <header class="lhead"><span class="ic big">{CAT_ICON.get(c['slug'], '・')}</span><div><h1>{e(c['name'])}</h1><p>{e(c['description'])}</p><small>{len(items)}記事</small></div></header>
 <div class="pgrid">{''.join(card(p, cats) for p in items)}</div>
+<p class="more"><a class="btn sub" href="/articles/">すべての記事から探す</a></p>
 </main>
 {footer()}'''
-        write(f'category/{c["slug"]}/index.html', head(c.get('head_title') or c['name'], c.get('description', ''), canon) + body)
+        ld = [crumbs_ld([('ホーム', BASE + '/'), (c['name'], canon)]),
+              {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': c['name'], 'url': canon, 'description': c.get('description', ''),
+               'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'url': url(q['slug']), 'name': q['title']} for n, q in enumerate(items)]}}]
+        write(f'category/{c["slug"]}/index.html', head(c.get('head_title') or c['name'], c.get('description', ''), canon, 'website', None, ld) + body)
 
     # トップ
     counts = {c['slug']: sum(1 for p in live if c['slug'] in p['categories']) for c in site['categories']}
     catcards = ''.join(f'<a class="cat" href="/category/{quote(s)}/"><span class="ic">{CAT_ICON.get(s, "・")}</span><span><b>{e(cats[s]["name"])}</b><small>{counts.get(s, 0)}記事</small></span></a>' for s in CAT_ORDER if s in cats)
     hubcards = ''.join(f'<a class="hub" href="/{quote(s)}/"><span class="badge">まとめ</span><b>{e(t)} ›</b><span class="d">{e(d)}</span></a>' for s, _, t, d in HUBS)
-    ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': SITE, 'url': BASE + '/', 'description': site.get('home_description', '')}]
+    ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': SITE, 'alternateName': '投資夫婦', 'url': BASE + '/', 'inLanguage': 'ja', 'description': site.get('home_description', ''),
+           'publisher': publisher, 'potentialAction': {'@type': 'SearchAction', 'target': {'@type': 'EntryPoint', 'urlTemplate': BASE + '/articles/?q={search_term_string}'}, 'query-input': 'required name=search_term_string'}},
+          {'@context': 'https://schema.org', **publisher}]
     body = f'''<body class="home">
 {header(site)}<section class="hero"><div class="wrap">
 <div><div class="badges"><span>実際の運用実績を公開</span><span>FP2級・AFP</span><span>投資歴11年</span></div>
@@ -277,11 +362,19 @@ def build(now, include_all=False):
 <h2 class="sec">何をお探しですか？</h2><div class="cats">{catcards}</div>
 <h2 class="sec">テーマ別のまとめ</h2><div class="hubs">{hubcards}</div>
 <h2 class="sec">新着記事</h2><div class="pgrid">{''.join(card(p, cats) for p in live[:9])}</div>
-<p class="more"><a class="btn sub" href="/{quote('サイトマップ')}/">すべての記事を見る</a></p>
+<p class="more"><a class="btn sub" href="/articles/">すべての記事を見る（{len(live)}本）</a></p>
 <section class="about-box"><b>このサイトについて</b><p>投資夫婦（FP2級・AFP、投資歴11年）が、新NISA・投資信託・ETFの実際の運用と家計を記録しています。記事は公的な資料と運用会社の公表データで確かめて書いています。詳しくは<a href="/profile/">運営者プロフィール</a>と<a href="/editorial-policy/">編集方針</a>をご覧ください。投資の判断はご自身でお願いします。</p></section>
 </main>
 {footer()}'''
     write('index.html', head(site['home_title'], site['home_description'], BASE + '/', 'website', None, ld) + body)
+
+    # 記事一覧（検索・カテゴリーで絞り込み）
+    write('articles/index.html', head(f'記事一覧｜キーワードとカテゴリーで探す – {SITE}', f'{SITE}の全{len(live)}記事を、キーワード検索とカテゴリーで絞り込んで探せます。新NISA・投資信託・カバードコール・配当・FIRE・家計の記事を、アイキャッチつきで一覧にしています。',
+                                  BASE + '/articles/', 'website', None, [crumbs_ld([('ホーム', BASE + '/'), ('記事一覧', BASE + '/articles/')])]) + articles_html(site, live, cats))
+    # RSS
+    items = ''.join(f'<item><title>{e(p["title"])}</title><link>{url(p["slug"])}</link><guid isPermaLink="true">{url(p["slug"])}</guid>'
+                    f'<pubDate>{jdate(p["date"]).strftime("%a, %d %b %Y %H:%M:%S +0900")}</pubDate><description>{e(p["description"])}</description></item>\n' for p in live[:20])
+    write('feed.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{SITE}</title><link>{BASE}/</link><description>{e(site.get("home_description", ""))}</description><language>ja</language>\n{items}</channel></rss>\n')
 
     # 404
     write('404.html', head(f'ページが見つかりません – {SITE}', 'お探しのページは見つかりませんでした。', BASE + '/404.html', noindex=True) + f'''<body class="page">
@@ -304,9 +397,12 @@ def build(now, include_all=False):
     urls = [(BASE + '/', live[0]['modified'] if live else None)]
     urls += [(url(p['slug']), p['modified']) for p in live]
     urls += [(url(p['slug']), p['modified']) for p in pages]
+    urls += [(BASE + '/articles/', live[0]['modified'] if live else None)]
     urls += [(caturl(c['slug']), max([p['modified'] for p in live if c['slug'] in p['categories']] or [None])) for c in site['categories']]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        f'<url><loc>{e(u)}</loc>' + (f'<lastmod>{jdate(m).isoformat()}</lastmod>' if m else '') + '</url>\n' for u, m in urls) + '</urlset>\n'
+    pimg = {url(p['slug']): BASE + webp(p['featured']['src']) for p in live if p.get('featured')}
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(
+        f'<url><loc>{e(u)}</loc>' + (f'<lastmod>{jdate(m).isoformat()}</lastmod>' if m else '')
+        + (f'<image:image><image:loc>{e(pimg[u])}</image:loc></image:image>' if u in pimg else '') + '</url>\n' for u, m in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
     write('ads.txt', 'google.com, pub-8281951139160260, DIRECT, f08c47fec0942fa0\n')
@@ -314,6 +410,63 @@ def build(now, include_all=False):
         write('CNAME', 'mimikaki.org\n')
     write('.nojekyll', '')
     return len(live), len(pages)
+
+
+def articles_html(site, live, cats):
+    """全記事をアイキャッチつきのカードで並べ、キーワードとカテゴリーで絞り込めるページ。"""
+    import unicodedata
+    chips = '<button type="button" class="fchip on" data-cat="">すべて<span>{}</span></button>'.format(len(live)) + ''.join(
+        f'<button type="button" class="fchip" data-cat="{e(s)}">{e(cats[s]["name"])}<span>{sum(1 for p in live if s in p["categories"])}</span></button>'
+        for s in CAT_ORDER if s in cats)
+    hubs = ''.join(f'<a class="qlink" href="/{quote(s)}/">{e(t)} ›</a>' for s, _, t, _ in HUBS)
+    cards = []
+    for p in live:
+        catnames = ' '.join(cats[c]['name'] for c in p['categories'] if c in cats)
+        key = unicodedata.normalize('NFKC', f'{p["title"]} {p["description"]} {catnames}').lower()
+        cards.append(card(p, cats).replace('<a class="pcard"', f'<a class="pcard" data-cat="{e(" ".join(p["categories"]))}" data-key="{e(key)}" data-date="{p["date"][:10]}"', 1))
+    return f'''<body class="archive">
+{header(site)}<main class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a></nav>
+<header class="lhead"><span class="ic big">記</span><div><h1>記事一覧</h1><p>キーワードやカテゴリーで、読みたい記事を探せます。</p></div></header>
+<section class="finder">
+  <label class="fsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  <input type="search" id="q" placeholder="キーワードで探す（例：NISA 暴落、配当、iDeCo）" autocomplete="off" aria-label="キーワードで探す"></label>
+  <div class="fchips" role="group" aria-label="カテゴリーで絞り込む">{chips}</div>
+  <div class="fbar"><span id="count" aria-live="polite"></span><select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="old">古い順</option></select></div>
+  <div class="qlinks"><span>まとめから読む：</span>{hubs}</div>
+</section>
+<div class="pgrid" id="list">{''.join(cards)}</div>
+<p class="empty" id="empty" hidden>見つかりませんでした。言葉を短くするか、別の言葉で探してみてください。</p>
+</main>
+<script>
+(function(){{
+  var list=document.getElementById('list'),q=document.getElementById('q'),sort=document.getElementById('sort'),count=document.getElementById('count'),empty=document.getElementById('empty');
+  var cards=[].slice.call(list.children),cat='';
+  var p=new URLSearchParams(location.search);
+  if(p.get('q'))q.value=p.get('q');
+  if(p.get('cat'))cat=p.get('cat');
+  function norm(s){{return (s||'').normalize('NFKC').toLowerCase().trim();}}
+  function run(){{
+    var words=norm(q.value).split(/\s+/).filter(Boolean),n=0;
+    cards.forEach(function(c){{
+      var ok=(!cat||(' '+c.dataset.cat+' ').indexOf(' '+cat+' ')>=0)&&words.every(function(w){{return c.dataset.key.indexOf(w)>=0;}});
+      c.hidden=!ok;if(ok)n++;
+    }});
+    count.textContent=n+'件の記事';empty.hidden=n>0;
+    document.querySelectorAll('.fchip').forEach(function(b){{b.classList.toggle('on',b.dataset.cat===cat);}});
+    var u=new URLSearchParams();if(q.value)u.set('q',q.value);if(cat)u.set('cat',cat);
+    history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
+  }}
+  function order(){{
+    var s=cards.slice().sort(function(a,b){{return sort.value==='old'?a.dataset.date.localeCompare(b.dataset.date):b.dataset.date.localeCompare(a.dataset.date);}});
+    s.forEach(function(c){{list.appendChild(c);}});
+  }}
+  q.addEventListener('input',run);sort.addEventListener('change',order);
+  document.querySelectorAll('.fchip').forEach(function(b){{b.addEventListener('click',function(){{cat=b.dataset.cat;run();}});}});
+  run();
+}})();
+</script>
+{footer()}'''
 
 
 def sitemap_html(live, site, cats):
