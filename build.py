@@ -271,7 +271,7 @@ def build(now, include_all=False):
 <h1>夫婦の資産形成を、<br><em>実際の数字</em>で確かめる。</h1>
 <p class="lead">新NISA・投資信託・カバードコール・FIRE。投資夫婦が自分の口座の数字と公的なデータをもとに、図とマンガでわかりやすく検証しています。</p>
 <a class="btn" href="/nisa-matome/">まとめから読む</a><a class="btn sub" href="/investment-results-assets/">資産公開を見る</a></div>
-<div class="duo"><img src="/wp-content/uploads/2026/11/husband_happy.webp" alt="投資夫婦の夫" width="150" height="150"><img src="/wp-content/uploads/2026/11/wife_happy.webp" alt="投資夫婦の妻" width="150" height="150"></div>
+<div class="hero-art"><img src="/wp-content/uploads/2026/12/top-hero-couple.webp" alt="ノートパソコンのグラフを見ながら話す投資夫婦" width="1200" height="900" fetchpriority="high"></div>
 </div></section>
 <main class="wrap">
 <h2 class="sec">何をお探しですか？</h2><div class="cats">{catcards}</div>
