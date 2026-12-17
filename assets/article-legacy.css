@@ -1,0 +1,362 @@
+
+/* 資産形成のお悩み相談室 | AFFINGER6 記事の読みやすさ改善 */
+/* 記事全体：読みやすい文字サイズと行間 */
+body.single-post .entry-content p,
+body.single-post .post p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* H2：左揃え、落ち着いた薄青背景。余白はテーマ標準に追加しすぎない */
+body.single-post h2.wp-block-heading.cc-post-h2 {
+  position: relative;
+  text-align: left !important;
+  font-size: clamp(19px, 2.2vw, 23px) !important;
+  line-height: 1.55 !important;
+  font-weight: 700;
+  margin: 48px 0 22px !important;
+  padding: 13px 16px !important;
+  color: #163a5d !important;
+  background: #edf5fc !important;
+  border: 0 !important;
+  border-left: 4px solid #3179c5 !important;
+  border-radius: 2px;
+  box-shadow: none !important;
+}
+/* AFFINGER6の見出し矢印・三角装飾を、この記事のH2だけ非表示 */
+body.single-post h2.wp-block-heading.cc-post-h2::before,
+body.single-post h2.wp-block-heading.cc-post-h2::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+}
+
+/* H3：帯を小さくしてH2より控えめに */
+body.single-post h3.wp-block-heading {
+  text-align: left !important;
+  font-size: 18px !important;
+  line-height: 1.55 !important;
+  font-weight: 700;
+  margin: 30px 0 16px !important;
+  padding: 6px 0 8px 10px !important;
+  background: transparent !important;
+  color: #23577d !important;
+  border: 0 !important;
+  border-left: 3px solid #90b7d7 !important;
+  border-bottom: 1px solid #d8e5f0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+body.single-post h3.wp-block-heading::before,
+body.single-post h3.wp-block-heading::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* テーブル：スマホで横にはみ出さないよう横スクロールを許可 */
+body.single-post .wp-block-table {
+  overflow-x: auto;
+  margin: 18px 0 26px;
+}
+body.single-post .wp-block-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+body.single-post .wp-block-table th,
+body.single-post .wp-block-table td {
+  padding: 9px 10px;
+  line-height: 1.6;
+  vertical-align: top;
+}
+body.single-post .wp-block-table th {
+  background-color: #f0f6fb;
+}
+
+@media (max-width: 767px) {
+  body.single-post .entry-content p,
+  body.single-post .post p { font-size: 16px; line-height: 1.85; }
+  body.single-post h2.wp-block-heading.cc-post-h2 {
+    font-size: 19px !important;
+    margin-top: 40px !important;
+    padding: 12px 13px !important;
+  }
+  body.single-post h3.wp-block-heading { font-size: 17px !important; }
+  body.single-post .wp-block-table th,
+  body.single-post .wp-block-table td { padding: 8px; font-size: 14px; }
+}
+
+/* AFFINGER6 / ブロック見出しの表示・コントラスト修正 */
+/* タイトルやH3ではなく、記事本文のH2のみ対象 */
+body.single-post .entry-content h2.wp-block-heading,
+body.single-post .post h2.wp-block-heading {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  text-indent: 0 !important;
+  text-align: left !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.55 !important;
+  color: #163a5d !important;
+  -webkit-text-fill-color: #163a5d !important;
+  background: #edf5fc !important;
+  border: 0 !important;
+  border-left: 4px solid #3179c5 !important;
+  border-radius: 2px !important;
+  padding: 13px 16px !important;
+  margin: 46px 0 20px !important;
+  box-shadow: none !important;
+}
+body.single-post .entry-content h2.wp-block-heading::before,
+body.single-post .entry-content h2.wp-block-heading::after,
+body.single-post .post h2.wp-block-heading::before,
+body.single-post .post h2.wp-block-heading::after {
+  display: none !important;
+  content: none !important;
+}
+/* 表の見出し文字が白くなるテーマ設定を補正 */
+body.single-post .entry-content .wp-block-table thead th,
+body.single-post .post .wp-block-table thead th {
+  color: #183750 !important;
+  -webkit-text-fill-color: #183750 !important;
+  background: #eaf1f8 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+@media(max-width:767px){
+  body.single-post .entry-content h2.wp-block-heading,
+  body.single-post .post h2.wp-block-heading {
+    font-size: 19px !important;
+    margin-top: 38px !important;
+    padding: 12px 14px !important;
+  }
+}
+
+  align-self: center !important;
+  text-align: center !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+body.single-post .dividend-flow > .dividend-flow__operator--arrow {
+  font-size: 0 !important;
+}
+body.single-post .dividend-flow > .dividend-flow__operator--arrow::after {
+  content: "↓";
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* 表：常に記事の横幅に収め、長い表は表だけを横スクロール */
+body.single-post figure.wp-block-table.dividend-table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin: 18px 0 22px;
+  border: 1px solid #dbe5ef;
+  border-radius: 6px;
+}
+body.single-post figure.wp-block-table.dividend-table table {
+  border-collapse: collapse;
+  table-layout: auto;
+  width: 100%;
+}
+body.single-post figure.wp-block-table.dividend-table thead th {
+  color: #203b55 !important;
+  -webkit-text-fill-color: #203b55 !important;
+  background: #eaf2fa !important;
+  font-weight: 700;
+  line-height: 1.55;
+}
+body.single-post figure.wp-block-table.dividend-table :is(th,td) {
+  padding: 10px 11px;
+  vertical-align: middle;
+  border-color: #d8e2eb;
+  overflow-wrap: anywhere;
+}
+
+/* 1024px以下：タブレットとスマホ */
+@media (max-width: 1024px) {
+  body.single-post figure.wp-block-table.dividend-table--wide table {
+    min-width: 780px;
+  }
+  body.single-post figure.wp-block-table.dividend-table--compact table {
+    min-width: 550px;
+  }
+  body.single-post figure.wp-block-table.dividend-table::before {
+    content: "↔ 比較表は左右にスワイプできます";
+    display: block;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+    padding: 8px 10px;
+    background: #f8fbfe;
+    border-bottom: 1px solid #e4ebf2;
+    color: #526477;
+    font-size: 13px;
+  }
+  body.single-post figure.wp-block-table.dividend-table :is(th,td) {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+}
+
+/* スマホ縦向き（〜767px） */
+@media (max-width: 767px) {
+  body.single-post .entry-content p,
+  body.single-post .post p,
+  body.single-post .entry-content li,
+  body.single-post .post li {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  body.single-post .entry-content :is(h2.wp-block-heading.cc-post-h2),
+  body.single-post .post :is(h2.wp-block-heading.cc-post-h2) {
+    font-size: 19px !important;
+    line-height: 1.55 !important;
+    margin-top: 35px !important;
+    margin-bottom: 16px !important;
+    padding: 12px 13px !important;
+    text-align: left !important;
+    color: #163a5d !important;
+    -webkit-text-fill-color: #163a5d !important;
+    background: #edf5fc !important;
+  }
+  body.single-post h3.wp-block-heading {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+  }
+  body.single-post .dividend-summary {
+    padding: 15px !important;
+    margin: 20px 0 !important;
+  }
+  body.single-post .dividend-summary .dividend-summary__lead,
+  body.single-post .dividend-summary__lead {
+    font-size: 19px !important;
+    line-height: 1.55 !important;
+  }
+  body.single-post .dividend-etf-cards {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+  }
+  body.single-post .dividend-etf-cards > div {
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.single-post .dividend-flow__card {padding: 15px !important;}
+  body.single-post .dividend-flow__card div[style*="font-size:28px"] {
+    font-size: 24px !important;
+  }
+  body.single-post figure.wp-block-table.dividend-table {
+    margin: 14px 0 20px;
+  }
+  body.single-post .entry-content small {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+}
+
+/* このファイルの内容は、追加CSSの「タブレット（768〜1024px）」のコメント行から末尾までを削除した後に貼り付けます。 */
+/* 投資夫婦・住宅ローン記事専用。会話・比較チャート以外のページに適用しません */
+.entry-content h2.mi26-h2,#content h2.mi26-h2,.mainbox h2.mi26-h2,h2.wp-block-heading.mi26-h2{color:#173858!important;-webkit-text-fill-color:#173858!important;background:#edf5fc!important;background-image:none!important;border:0!important;border-left:4px solid #2f72b7!important;border-radius:0!important;padding:12px 15px!important;margin:48px 0 19px!important;font:700 clamp(19px,2.4vw,22px)/1.6 Meiryo,'Hiragino Kaku Gothic ProN',sans-serif!important;text-align:left!important;text-shadow:none!important;box-shadow:none!important}
+h2.mi26-h2:before,h2.mi26-h2:after{display:none!important;content:none!important}
+.entry-content h3.mi26-h3,h3.wp-block-heading.mi26-h3{color:#244c70!important;-webkit-text-fill-color:#244c70!important;background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #d2e4ee!important;margin:28px 0 13px!important;padding:0 0 8px!important;font:700 18px/1.65 Meiryo,sans-serif!important}
+h3.mi26-h3:before,h3.mi26-h3:after{display:none!important;content:none!important}
+.mi26-talk{display:flex;align-items:flex-start;gap:12px;box-sizing:border-box;max-width:850px;margin:19px 0 24px;font-family:Meiryo,'Hiragino Kaku Gothic ProN',sans-serif}
+.mi26-talk--wife{flex-direction:row-reverse}.mi26-avatar{width:75px;height:75px;flex:0 0 75px;border-radius:50%;background:#fff center/contain no-repeat}
+.mi26-spoken{flex:1;min-width:0}.mi26-who{display:block;margin-bottom:5px;font-size:12px;font-weight:700;color:#34749d}.mi26-talk--wife .mi26-who{text-align:right;color:#89664d}
+.mi26-bubble{position:relative;box-sizing:border-box;border:1px solid #c7deec;border-radius:5px 12px 12px 12px;padding:12px 15px;background:#f4faff;color:#293d52;font-size:15px;line-height:1.84;overflow-wrap:anywhere}
+.mi26-talk--wife .mi26-bubble{background:#fcf9f4;border-color:#e5d8c6;border-radius:12px 5px 12px 12px}
+.mi26-bubble:before{content:'';position:absolute;left:-7px;top:17px;width:12px;height:12px;background:#f4faff;transform:rotate(45deg);border-left:1px solid #c7deec;border-bottom:1px solid #c7deec}
+.mi26-talk--wife .mi26-bubble:before{left:auto;right:-7px;background:#fcf9f4;border:0;border-right:1px solid #e5d8c6;border-top:1px solid #e5d8c6}
+.mi26-bubble p{margin:0!important;color:inherit!important;line-height:1.84!important;font-size:inherit!important}.mi26-bubble strong{color:#173b5c}
+.mi26-summary{border:1px solid #cfe2ef;border-left:4px solid #2f72b7;border-radius:6px;background:#f7fbff;padding:17px 18px;margin:21px 0 24px;box-sizing:border-box;line-height:1.85;color:#294258}.mi26-summary p{margin:6px 0 0!important}
+.mi26-note{font-size:12px!important;line-height:1.75!important;color:#637888;margin:8px 0 13px!important}
+.mi26-bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:19px 0 22px}
+.mi26-band{padding:15px 13px;border:1px solid #d5e5ed;background:#fbfdff;border-radius:7px;box-sizing:border-box;line-height:1.75;font-family:Meiryo,sans-serif}.mi26-band strong{display:block;color:#214e70;font-size:15px}.mi26-band p{font-size:13px;margin:7px 0 0!important;color:#3d5264}
+.mi26-graphic{box-sizing:border-box;border:1px solid #d1e2ed;background:#fff;border-radius:8px;padding:17px 16px;margin:18px 0 25px;max-width:100%;font-family:Meiryo,sans-serif;color:#283f52}
+.mi26-graphic-head{font-size:16px;font-weight:800;margin:0 0 12px;color:#173858}.mi26-legend{font-size:12px;color:#54718a;display:flex;flex-wrap:wrap;gap:14px;margin-bottom:15px}.mi26-swatch{display:inline-block;width:13px;height:8px;border-radius:2px;vertical-align:middle;margin-right:5px;background:#2b7dad}.mi26-swatch--gray{background:#8a9aa9}
+.mi26-plot-group{border-top:1px solid #e7eff4;padding:11px 0 13px}.mi26-plot-label{font-size:13px;font-weight:700;color:#305770;margin-bottom:7px}.mi26-plot-line{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:9px;margin:6px 0}.mi26-plot-track{height:21px;border-radius:4px;background:#f2f6f9;overflow:hidden}.mi26-bar{height:100%;background:#2b7dad;border-radius:4px}.mi26-bar--gray{background:#8a9aa9}.mi26-plot-number{font-size:13px;font-weight:700;color:#21496b;text-align:right;white-space:nowrap}
+.mi26-table-scroll{overflow-x:auto;max-width:100%;margin:16px 0 23px;-webkit-overflow-scrolling:touch}.mi26-table{width:100%;min-width:560px;border-collapse:collapse;font:14px/1.6 Meiryo,sans-serif;color:#2f4354}.mi26-table td,.mi26-table th{border:1px solid #d7e5ee;padding:9px 11px;text-align:left}.mi26-table th{background:#edf6fc;color:#173858}.mi26-table td:nth-child(n+2){text-align:right;white-space:nowrap}
+.mi26-link{box-sizing:border-box;border:1px solid #d4e3ee;border-left:4px solid #2e7bac;background:#f7fbff;border-radius:6px;padding:14px 15px;margin:21px 0 24px;font-family:Meiryo,sans-serif}.mi26-link small{display:block;color:#59748c;font-weight:700;font-size:12px}.mi26-link a{color:#165f96!important;font-size:15px;font-weight:700;text-decoration:underline!important}.mi26-link p{color:#5c7083;font-size:13px;line-height:1.7;margin:5px 0 0!important}
+@media(max-width:620px){.mi26-talk{gap:7px;margin:17px 0 22px}.mi26-avatar{width:55px;height:55px;flex-basis:55px}.mi26-bubble{font-size:14px;padding:10px 11px}.mi26-bubble p{line-height:1.76!important}.mi26-bands{grid-template-columns:1fr}.mi26-graphic{padding:12px 11px}.mi26-plot-line{grid-template-columns:minmax(0,1fr) 66px;gap:5px}.mi26-plot-number{font-size:12px}.mi26-summary{padding:13px 14px}}
+
+/* 投資夫婦の共通会話ブロック。サイトの追加CSSに1度だけ登録 */
+.tp-talk{display:flex;align-items:flex-start;gap:10px;margin:18px 0 22px;max-width:850px;box-sizing:border-box;font-family:Meiryo,"Hiragino Kaku Gothic ProN",sans-serif;color:#293e50}
+.tp-talk::before{content:"";display:block;width:75px;height:75px;flex:0 0 75px;background:center/contain no-repeat;border-radius:50%;background-color:white}
+.tp-talk.wife{flex-direction:row-reverse}
+.tp-talk>p{position:relative;flex:1;min-width:0;margin:0!important;padding:10px 14px 12px!important;box-sizing:border-box;border:1px solid #c7deec;border-radius:10px!important;background:#f4faff!important;color:#293e50!important;font-size:15px!important;line-height:1.85!important;overflow-wrap:anywhere}
+.tp-talk.wife>p{background:#fcf9f4!important;border-color:#e5d8c6}
+.tp-talk>p::before{content:"投資夫婦・夫";display:block;font-size:12px;font-weight:700;color:#34749d;margin-bottom:5px;line-height:1.5}
+.tp-talk.wife>p::before{content:"投資夫婦・妻";color:#89664d}
+.tp-talk>p strong{color:#173b5c}
+@media(max-width:620px){.tp-talk{gap:7px;margin:16px 0 20px}.tp-talk::before{width:55px;height:55px;flex-basis:55px}.tp-talk>p{padding:8px 10px 10px!important;font-size:14px!important;line-height:1.75!important}.tp-talk>p::before{font-size:11px}}
+.tp-talk.husband.neutral::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_neutral.webp")}
+.tp-talk.husband.happy::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_happy.webp")}
+.tp-talk.husband.worried::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_worried.webp")}
+.tp-talk.husband.determined::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_determined.webp")}
+.tp-talk.wife.neutral::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_neutral.webp")}
+.tp-talk.wife.happy::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_happy.webp")}
+.tp-talk.wife.worried::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_worried.webp")}
+.tp-talk.wife.surprised::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_surprised.webp")}
+
+/* ポイント投資記事専用：カード・実績・シミュレーター */
+.pt26-cards,.pt26-performance,.pt26-calc,.pt26-note{font-family:Meiryo,'メイリオ',sans-serif;box-sizing:border-box}
+.pt26-cards,.pt26-performance,.pt26-form,.pt26-outputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pt26-cards{gap:12px;margin:15px 0 19px}
+.pt26-card{border:1px solid #CEDEEA;border-radius:10px;background:#F8FCFF;padding:15px;min-width:0}
+.pt26-card strong,.pt26-performance b{display:block;color:#17466A}
+.pt26-card strong{margin-bottom:5px}
+.pt26-number{color:#206FA2;font-weight:800;font-size:22px}
+.pt26-small{font-size:12px;color:#607E95;line-height:1.8}
+.pt26-note{background:#ECF6FD;border-left:3px solid #2878B1;padding:12px 13px;margin:16px 0}
+.pt26-performance,.pt26-outputs{gap:9px}
+.pt26-performance{margin:13px 0 12px}
+.pt26-performance>div{background:#F7FBFF;border:1px solid #D6E6F0;border-radius:9px;padding:12px;min-width:0}
+.pt26-performance strong{font-size:23px;color:#17668F}
+.pt26-calc{border:1px solid #C8DFEF;border-radius:11px;padding:17px;margin:17px 0;background:#FCFEFF}
+.pt26-form{gap:11px;margin:9px 0 15px}
+.pt26-form label{display:block;min-width:0;font-size:13px;color:#335873;font-weight:700}
+.pt26-form input{width:100%;display:block;border:1px solid #B9D2E5;border-radius:7px;padding:9px 10px;font:inherit;color:#193B59;background:white;margin-top:5px}
+.pt26-outputs>div{padding:11px;background:#EDF7FD;border-radius:8px;border:1px solid #D6E6F0}
+.pt26-outputs strong{display:block;color:#155A89;font-size:clamp(17px,2.2vw,24px)}
+.pt26-bar{background:#E4EEF5;height:12px;border-radius:6px;overflow:hidden;margin:4px 0}
+.pt26-fill{height:100%;background:#348BC2;border-radius:6px;width:0}
+@media(max-width:680px){
+ .pt26-cards,.pt26-form,.pt26-outputs{grid-template-columns:1fr}
+ .pt26-performance{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pt26-performance>div{padding:7px}
+ .pt26-performance strong{font-size:16px}
+ .pt26-performance b{font-size:11px}
+ .pt26-calc{padding:11px}
+}
+
+/* 投資夫婦の資産形成術｜追加CSSへの差分（2026-11-28 作成）
+   既存の追加CSSには H2(.cc-post-h2)・H3・本文・.tp-talk(::before方式) が登録済みのため、
+   ここでは「未登録の部分だけ」を追加する。既存コードの末尾に1回だけ貼り付けること。 */
+
+/* 会話：<img>を直接置く方式（.tp-media）。既存の .tp-talk::before のアイコンは止めて二重表示を防ぐ */
+.tp-talk.tp-media::before{content:none!important;display:none!important}
+.tp-talk.tp-media.wife{flex-direction:row-reverse!important}
+.tp-talk.tp-media.husband{flex-direction:row!important}
+.tp-talk.tp-media>.tp-avatar{display:block!important;width:70px!important;height:70px!important;
+  flex:0 0 70px!important;object-fit:contain;object-position:center;border:0!important;
+  border-radius:50%;box-shadow:none!important;background:transparent!important;max-width:none!important;}
+.tp-talk.tp-media.wife>p{background:#fcf9f4!important;border-color:#e5d8c6!important}
+
+/* 表：ラッパーだけ横スクロール */
+.tp-table-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 24px}
+.tp-table-scroll table{border-collapse:collapse;width:100%;min-width:540px;font-size:14px;line-height:1.6}
+.tp-table-scroll th,.tp-table-scroll td{border:1px solid #d7e5ee;padding:9px 11px;vertical-align:top}
+.tp-table-scroll th{background:#edf6fc!important;color:#173858!important;-webkit-text-fill-color:#173858!important}
+.tp-article-note{font-size:12px;line-height:1.75;color:#5c7487}
+
+@media(max-width:767px){
+  .tp-talk.tp-media>.tp-avatar{width:54px!important;height:54px!important;flex-basis:54px!important}
+  .tp-table-scroll table{min-width:520px}
+}
+

@@ -1,0 +1,138 @@
+{
+ "categories": [
+  {
+   "slug": "fire",
+   "name": "FIRE・セミリタイア",
+   "description": "FIREやセミリタイアに必要な資産、生活費、取り崩しについて解説します。",
+   "id": 12,
+   "head_title": "FIRE・セミリタイア – 投資夫婦の資産形成術"
+  },
+  {
+   "slug": "nisa",
+   "name": "NISA・資産形成",
+   "description": "NISAや投資信託、インデックス投資、積立投資など、資産形成に関する疑問を解説します。",
+   "id": 10,
+   "head_title": "NISA・資産形成 – 投資夫婦の資産形成術"
+  },
+  {
+   "slug": "節約・家計管理",
+   "name": "家計・節約・株主優待",
+   "description": "",
+   "id": 19,
+   "head_title": "家計・節約・株主優待 – 投資夫婦の資産形成術"
+  },
+  {
+   "slug": "投資の基礎知識",
+   "name": "投資の基礎知識",
+   "description": "",
+   "id": 16,
+   "head_title": "投資の基礎知識 – 投資夫婦の資産形成術"
+  },
+  {
+   "slug": "投資信託・etf",
+   "name": "投資信託・ETF",
+   "description": "",
+   "id": 17,
+   "head_title": "投資信託・ETF – 投資夫婦の資産形成術"
+  },
+  {
+   "slug": "dividend",
+   "name": "配当金・分配金",
+   "description": "高配当株、ETF、J-REIT、分配金投資について解説します。",
+   "id": 11,
+   "head_title": "配当金・分配金 – 投資夫婦の資産形成術"
+  }
+ ],
+ "redirects": [
+  {
+   "from": "/moneypartners-fx/",
+   "to": "https://mimikaki.org/traripi-loss-range-breakout/"
+  },
+  {
+   "from": "/money-management/",
+   "to": "https://mimikaki.org/kakeibo-20years-easy-budget-management/"
+  },
+  {
+   "from": "/tsumiyate-6year/",
+   "to": "https://mimikaki.org/tsumitate-investment-contribution-power/"
+  },
+  {
+   "from": "/coin-tsumitate/",
+   "to": "https://mimikaki.org/crypto-btc-eth-beginner-investing/"
+  },
+  {
+   "from": "/idecorougo/",
+   "to": "https://mimikaki.org/ideco-limit-increase-vs-nisa/"
+  },
+  {
+   "from": "/tryautoetf-rising/",
+   "to": "https://mimikaki.org/nasdaq100-leverage-1x-2x-3x/"
+  },
+  {
+   "from": "/tryautoetf-tqqq-limit/",
+   "to": "https://mimikaki.org/nasdaq100-leverage-1x-2x-3x/"
+  },
+  {
+   "from": "/tryautoetf-tqqq-high/",
+   "to": "https://mimikaki.org/nasdaq100-leverage-1x-2x-3x/"
+  },
+  {
+   "from": "/tqqq-qld/",
+   "to": "https://mimikaki.org/nasdaq100-leverage-1x-2x-3x/"
+  },
+  {
+   "from": "/563a-nasdaq100-daily-covered-call-results/",
+   "to": "https://mimikaki.org/563a-nasdaq100-daily-covered-call/"
+  },
+  {
+   "from": "/saving-is-like-a-pay-raise/",
+   "to": "https://mimikaki.org/kakeibo-20years-easy-budget-management/"
+  },
+  {
+   "from": "/category/shareholder-benefits-savings/",
+   "to": "https://mimikaki.org/category/%e7%af%80%e7%b4%84%e3%83%bb%e5%ae%b6%e8%a8%88%e7%ae%a1%e7%90%86/"
+  },
+  {
+   "from": "/global-best-monthly-distribution-sustain/",
+   "to": "https://mimikaki.org/sekai-no-best-dividend-review/"
+  },
+  {
+   "from": "/お問い合わせ/",
+   "to": "https://mimikaki.org/contact/"
+  },
+  {
+   "from": "/reit-etf-index-fund-comparison/",
+   "to": "https://mimikaki.org/reit-basics/"
+  },
+  {
+   "from": "/why-invest-inflation-nisa-couple/",
+   "to": "https://mimikaki.org/tsumitate-investment-contribution-power/"
+  },
+  {
+   "from": "/r-g-labor-investment-seed-money/",
+   "to": "https://mimikaki.org/tsumitate-investment-contribution-power/"
+  },
+  {
+   "from": "/bond-basics-investing/",
+   "to": "https://mimikaki.org/stock-bond-balance-funds/"
+  },
+  {
+   "from": "/kodomo-nisa-parent-nisa-priority/",
+   "to": "https://mimikaki.org/education-fund-parent-nisa-vs-kodomo-nisa/"
+  },
+  {
+   "from": "/nisa-market-crash-keep-investing/",
+   "to": "https://mimikaki.org/stock-market-crash-sell-hold-dca/"
+  },
+  {
+   "from": "/chpy-loss-recovery-weeks/",
+   "to": "https://mimikaki.org/chpy-triauto-cfd-investment-results/"
+  },
+  {
+   "from": "/covered-call-vs-index-investing/",
+   "to": "https://mimikaki.org/covered-call-etf-guide/"
+  }
+ ],
+ "home_title": "投資夫婦の資産形成術｜積立投資・新NISA・運用実績",
+ "home_description": "投資歴11年・FP2級の夫婦が、実際の資産推移と運用実績をもとに、新NISA・インデックス投資・高配当ETF・分配金を検証するブログです。"
+}

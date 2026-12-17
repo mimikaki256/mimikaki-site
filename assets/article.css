@@ -1,0 +1,39 @@
+/* 記事本文（WordPressから移した本文を、新しいデザインに合わせる） */
+.entry-content{font-size:16px;line-height:1.9;color:var(--ink);overflow-wrap:anywhere}
+.entry-content>*:first-child{margin-top:0}
+.entry-content p{margin:0 0 1.2em}
+.entry-content ul,.entry-content ol{padding-left:1.4em;margin:0 0 1.2em}
+.entry-content li{margin:.25em 0}
+.entry-content img{max-width:100%;height:auto}
+.entry-content figure{margin:0 0 1.4em}
+.entry-content figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.entry-content strong{font-weight:700}
+.entry-content small,.entry-content .has-small-font-size{font-size:13.5px!important;color:var(--ink2)}
+.entry-content hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.entry-content blockquote{margin:0 0 1.2em;padding:10px 16px;border-left:4px solid var(--brand-100);background:#f8faf9;color:var(--ink2)}
+.entry-content details{margin:0 0 1.2em}
+.entry-content summary{cursor:pointer}
+.entry-content table{border-collapse:collapse;width:100%;font-size:14px}
+.entry-content th,.entry-content td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.entry-content th{background:var(--brand-50);color:var(--ink)}
+.entry-content .wp-block-table,.entry-content .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.entry-content input,.entry-content select,.entry-content button{font:inherit}
+
+/* 見出し：緑で統一（前の青い指定を上書き） */
+body .entry-content h2,body.single-post .entry-content h2.wp-block-heading,body.single-post h2.wp-block-heading.cc-post-h2,body .entry-content h2.wp-block-heading.mi26-h2{
+  font-size:21px!important;line-height:1.5!important;font-weight:900!important;color:#0b3f33!important;-webkit-text-fill-color:#0b3f33!important;
+  background:var(--brand-50)!important;border:0!important;border-left:5px solid var(--brand)!important;border-radius:8px!important;
+  padding:12px 16px!important;margin:2.2em 0 1em!important;box-shadow:none!important;text-align:left!important}
+body .entry-content h2::before,body .entry-content h2::after{display:none!important}
+body .entry-content h3,body.single-post h3.wp-block-heading,body .entry-content h3.mi26-h3{
+  font-size:18px!important;line-height:1.5!important;font-weight:900!important;color:var(--brand-d)!important;-webkit-text-fill-color:var(--brand-d)!important;
+  background:transparent!important;border:0!important;border-left:4px solid #9cc9bb!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;
+  padding:4px 0 6px 12px!important;margin:1.8em 0 .9em!important;box-shadow:none!important}
+body .entry-content h3::before,body .entry-content h3::after{display:none!important}
+body .entry-content h4{font-size:16.5px;margin:1.6em 0 .6em;color:var(--ink)}
+
+@media(max-width:560px){
+  .entry-content{font-size:15.5px}
+  body .entry-content h2,body.single-post h2.wp-block-heading.cc-post-h2{font-size:18.5px!important;padding:10px 12px!important}
+  body .entry-content h3,body.single-post h3.wp-block-heading{font-size:16.5px!important}
+}
