@@ -447,7 +447,7 @@ def articles_html(site, live, cats):
   if(p.get('cat'))cat=p.get('cat');
   function norm(s){{return (s||'').normalize('NFKC').toLowerCase().trim();}}
   function run(){{
-    var words=norm(q.value).split(/\s+/).filter(Boolean),n=0;
+    var words=norm(q.value).split(/\\s+/).filter(Boolean),n=0;
     cards.forEach(function(c){{
       var ok=(!cat||(' '+c.dataset.cat+' ').indexOf(' '+cat+' ')>=0)&&words.every(function(w){{return c.dataset.key.indexOf(w)>=0;}});
       c.hidden=!ok;if(ok)n++;
