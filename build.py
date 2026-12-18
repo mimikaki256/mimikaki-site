@@ -409,6 +409,7 @@ def build(now, include_all=False):
         + (f'<image:image><image:loc>{e(pimg[u])}</image:loc></image:image>' if u in pimg else '') + '</url>\n' for u, m in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /preview/\n\nSitemap: {BASE}/sitemap.xml\n')
+    write('CNAME', 'mimikaki.org\n')
     write('ads.txt', 'google.com, pub-8281951139160260, DIRECT, f08c47fec0942fa0\n')
     if not PREFIX:
         write('CNAME', 'mimikaki.org\n')
