@@ -235,7 +235,9 @@ def build(now, include_all=False):
     site, posts, pages = load()
     PREFIX = site.get('path_prefix', '').rstrip('/')
     cats = {c['slug']: c for c in site['categories']}
-    live = [p for p in posts if include_all or jdate(p['date']) <= now]
+    # 下書き（status=draft）は一覧・サイトマップに出さず、/preview/スラッグ/ に検索よけ付きで書き出す
+    drafts = [p for p in posts if p.get('status') == 'draft']
+    live = [p for p in posts if p.get('status') != 'draft' and (include_all or jdate(p['date']) <= now)]
     live.sort(key=lambda p: p['date'], reverse=True)
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -255,7 +257,8 @@ def build(now, include_all=False):
             {'@type': 'ListItem', 'position': n + 1, 'name': a, 'item': b} for n, (a, b) in enumerate(crumbs)]}
 
     # 記事
-    for i, p in enumerate(live):
+    for i, p in enumerate(live + drafts):
+        is_draft = p.get('status') == 'draft'
         cat = cats.get(p['categories'][0]) if p['categories'] else None
         canon = url(p['slug'])
         img = BASE + p['featured']['src'] if p.get('featured') else None
@@ -271,8 +274,8 @@ def build(now, include_all=False):
         rel = [q for q in live if q is not p and cat and cat['slug'] in q['categories']][:6]
         if len(rel) < 6:
             rel += [q for q in live if q is not p and q not in rel][:6 - len(rel)]
-        newer = live[i - 1] if i > 0 else None
-        older = live[i + 1] if i + 1 < len(live) else None
+        newer = live[i - 1] if (not is_draft and i > 0) else None
+        older = live[i + 1] if (not is_draft and i + 1 < len(live)) else None
         fi = p.get('featured')
         pbody, toc = enhance(p['body'])
         hero = f'<img class="eyecatch" src="{e(webp(fi["src"]))}" alt="{e(fi.get("alt") or p["title"])}" width="{fi["w"] or 1672}" height="{fi["h"] or 941}" fetchpriority="high">' if fi else ''
@@ -298,7 +301,8 @@ def build(now, include_all=False):
 </main>
 {footer()}'''
         times = f'<meta property="article:published_time" content="{jdate(p["date"]).isoformat()}">\n<meta property="article:modified_time" content="{jdate(p["modified"]).isoformat()}">\n'
-        write(f'{p["slug"]}/index.html', head(p.get('head_title') or p['title'], p['description'], canon, 'article', img, ld, extra=times) + body)
+        write(f'preview/{p["slug"]}/index.html' if is_draft else f'{p["slug"]}/index.html',
+              head(p.get('head_title') or p['title'], p['description'], canon, 'article', img, ld, noindex=is_draft, extra=times) + body)
 
     # 固定ページ
     for p in pages:
@@ -404,7 +408,7 @@ def build(now, include_all=False):
         f'<url><loc>{e(u)}</loc>' + (f'<lastmod>{jdate(m).isoformat()}</lastmod>' if m else '')
         + (f'<image:image><image:loc>{e(pimg[u])}</image:loc></image:image>' if u in pimg else '') + '</url>\n' for u, m in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
-    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /preview/\n\nSitemap: {BASE}/sitemap.xml\n')
     write('ads.txt', 'google.com, pub-8281951139160260, DIRECT, f08c47fec0942fa0\n')
     if not PREFIX:
         write('CNAME', 'mimikaki.org\n')
