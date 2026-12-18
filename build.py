@@ -18,8 +18,13 @@ GA = 'G-MXKGTMZEEE'
 ADS = 'ca-pub-8281951139160260'
 HUBS = [('covered-call-matome', 'カバードコール', 'カバードコール投資のまとめ', '563A・CHPYの実例つき。しくみ→比較→持ち方の順に読めます。'),
         ('nisa-matome', '新NISA', '新NISAのまとめ', 'つみたて枠・成長枠の使い方と、投資夫婦の実際の積立。'),
-        ('fire-matome', 'FIRE・取り崩し', 'FIRE・取り崩しのまとめ', '必要な資金、暴落への備え、4％ルールと定期売却。')]
+        ('fire-matome', 'FIRE・取り崩し', 'FIRE・取り崩しのまとめ', '必要な資金、暴落への備え、4％ルールと定期売却。'),
+        ('tools', '計算ツール', '計算ツール集', 'FIRE・年金・NISA・高配当を、自分の数字で試算できる14本。')]
 CAT_ICON = {'nisa': 'N', '投資信託・etf': '投', '節約・家計管理': '家', '投資の基礎知識': '基', 'dividend': '配', 'fire': 'F'}
+CAT_DESC = {'nisa': 'つみたて枠・成長枠の使い方と出口', '投資信託・etf': 'S&P500・オルカン・カバコETFの比較', 'dividend': '高配当・分配金の実例と注意点',
+            'fire': '必要な資金と取り崩しの計画', '投資の基礎知識': '税金・金利・しくみをやさしく', '節約・家計管理': '家計簿・保険・株主優待・ポイント'}
+POPULAR = ['investment-results-assets', 'all-country-vs-sp500', 'nisa-tsumitate-growth-frame-how-to-use', 'stock-market-crash-sell-hold-dca',
+           'covered-call-etf-5-comparison', 'fire-required-assets']
 CAT_ORDER = ['nisa', '投資信託・etf', 'dividend', 'fire', '投資の基礎知識', '節約・家計管理']
 FOOT = [('profile', '運営者プロフィール'), ('articles', '記事一覧'), ('サイトマップ', 'サイトマップ'), ('disclaimer', '免責事項'), ('editorial-policy', '編集方針'),
         ('privacy-policy-2', 'プライバシーポリシー'), ('terms', '利用規約'), ('contact', 'お問い合わせ')]
@@ -112,18 +117,26 @@ def header(site, active=None):
 '''
 
 
+FOOT_CATS = []
+
+
 def footer():
     links = ''.join(f'<a href="/{quote(s)}/">{e(n)}</a>' for s, n in FOOT)
+    hubs = ''.join(f'<a href="/{quote(s)}/">{e(t)}</a>' for s, _, t, _ in HUBS)
+    cl = ''.join(f'<a href="/category/{quote(s)}/">{e(n)}</a>' for s, n in FOOT_CATS)
     return f'''<footer class="site">
-  <div class="wrap">
-    <a href="/" class="logo sm"><span class="mark" aria-hidden="true">¥</span><span class="ttl">{SITE}</span></a>
-    <p class="fdesc">投資歴11年・FP2級・AFPの投資夫婦が、実際の運用の数字と公的なデータで、資産形成をわかりやすく検証しています。記事は一般的な情報で、投資の判断はご自身でお願いします。</p>
-    <nav class="flinks">{links}</nav>
-    <p class="copy">© {datetime.now(JST).year} {SITE}</p>
+  <div class="wrap fgrid">
+    <div class="fabout"><a href="/" class="logo sm"><span class="mark" aria-hidden="true">¥</span><span class="ttl">{SITE}</span></a>
+    <p class="fdesc">投資歴11年・FP2級・AFPの投資夫婦が、実際の運用の数字と公的なデータで、資産形成をわかりやすく検証しています。記事は一般的な情報で、投資の判断はご自身でお願いします。</p></div>
+    <nav class="fcol" aria-label="カテゴリー"><b>カテゴリー</b>{cl}</nav>
+    <nav class="fcol" aria-label="まとめ"><b>テーマ別のまとめ</b>{hubs}<a href="/articles/">記事一覧（検索）</a></nav>
+    <nav class="fcol" aria-label="サイト情報"><b>サイトについて</b>{links}</nav>
   </div>
+  <div class="wrap"><p class="copy">© {datetime.now(JST).year} {SITE}</p></div>
 </footer>
 <script>
 document.querySelectorAll('.entry-content table').forEach(function(t){{var p=t.parentElement;if(p&&!p.classList.contains('wp-block-table')&&getComputedStyle(p).overflowX==='visible'){{var w=document.createElement('div');w.className='tscroll';p.insertBefore(w,t);w.appendChild(t);}}}});
+var rp=document.querySelector('.rprog i');if(rp){{var art=document.querySelector('article.post');var f=function(){{var r=art.getBoundingClientRect();var t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rp.style.transform='scaleX('+t+')';}};addEventListener('scroll',f,{{passive:true}});f();}}
 </script>
 </body>
 </html>
@@ -235,6 +248,7 @@ def build(now, include_all=False):
     site, posts, pages = load()
     PREFIX = site.get('path_prefix', '').rstrip('/')
     cats = {c['slug']: c for c in site['categories']}
+    FOOT_CATS[:] = [(s, cats[s]['name']) for s in CAT_ORDER if s in cats]
     # 下書き（status=draft）は一覧・サイトマップに出さず、/preview/スラッグ/ に検索よけ付きで書き出す
     drafts = [p for p in posts if p.get('status') == 'draft']
     live = [p for p in posts if p.get('status') != 'draft' and (include_all or jdate(p['date']) <= now)]
@@ -245,7 +259,7 @@ def build(now, include_all=False):
     # 静的ファイル
     shutil.copytree(os.path.join(ROOT, 'public'), OUT, dirs_exist_ok=True)
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
-    css = ''.join(open(f, encoding='utf-8').read() + '\n' for f in [os.path.join(ROOT, 'assets', n) for n in ('base.css', 'wp-blocks.css', 'article-legacy.css', 'article.css')])
+    css = ''.join(open(f, encoding='utf-8').read() + '\n' for f in [os.path.join(ROOT, 'assets', n) for n in ('base.css', 'wp-blocks.css', 'article-legacy.css', 'article.css', 'polish.css')])
     open(os.path.join(OUT, 'assets/site.css'), 'w', encoding='utf-8').write(css)
 
     org = {'@type': 'Person', 'name': '投資夫婦', 'url': f'{BASE}/profile/', 'description': '投資歴11年・FP2級・AFPの夫婦。投資信託の長期積立が中心。',
@@ -279,16 +293,19 @@ def build(now, include_all=False):
         fi = p.get('featured')
         pbody, toc = enhance(p['body'])
         hero = f'<img class="eyecatch" src="{e(webp(fi["src"]))}" alt="{e(fi.get("alt") or p["title"])}" width="{fi["w"] or 1672}" height="{fi["h"] or 941}" fetchpriority="high">' if fi else ''
+        mins = max(1, round(len(re.sub(r'<[^>]+>|\s', '', p['body'])) / 600))
         upd = f'<span>更新日 <time datetime="{p["modified"][:10]}">{ymd(p["modified"])}</time></span>' if p['modified'][:10] > p['date'][:10] else ''
         pn = ''.join([f'<a class="pn prev" href="/{quote(older["slug"])}/"><small>前の記事</small>{e(older["title"])}</a>' if older else '<span></span>',
                       f'<a class="pn next" href="/{quote(newer["slug"])}/"><small>次の記事</small>{e(newer["title"])}</a>' if newer else '<span></span>'])
         body = f'''<body class="single-post">
+<div class="rprog" aria-hidden="true"><i></i></div>
 {header(site, cat['slug'] if cat else None)}<main class="wrap narrow">
 <nav class="crumbs" aria-label="パンくず">{bc}</nav>
 <article class="post">
 <header class="ahead">{f'<a class="chip" href="/category/{quote(cat["slug"])}/">{e(cat["name"])}</a>' if cat else ''}
 <h1 class="entry-title">{e(p['title'])}</h1>
-<p class="dates"><span>公開日 <time datetime="{p['date'][:10]}">{ymd(p['date'])}</time></span>{upd}</p></header>
+<p class="dates"><span>公開日 <time datetime="{p['date'][:10]}">{ymd(p['date'])}</time></span>{upd}<span>読了目安 約{mins}分</span></p>
+<p class="byline"><img src="/wp-content/uploads/2026/11/couple-avatar-240.webp" alt="" width="28" height="28">投資夫婦（FP2級・AFP／投資歴11年）</p></header>
 {hero}
 {toc_html(toc)}
 <div class="entry-content">
@@ -297,7 +314,8 @@ def build(now, include_all=False):
 </article>
 {author_box()}
 <nav class="pnav">{pn}</nav>
-<section class="related"><h2 class="sec">関連する記事</h2><div class="pgrid">{''.join(card(q, cats) for q in rel)}</div></section>
+<section class="related"><h2 class="sec">次に読みたい記事</h2><div class="pgrid">{''.join(card(q, cats) for q in rel)}</div></section>
+<aside class="hubcta"><b>テーマごとに、順番に読むなら</b><div>{''.join(f'<a href="/{quote(s)}/"><span class="badge">まとめ</span>{e(t)} ›</a>' for s, _, t, _ in HUBS)}</div></aside>
 </main>
 {footer()}'''
         times = f'<meta property="article:published_time" content="{jdate(p["date"]).isoformat()}">\n<meta property="article:modified_time" content="{jdate(p["modified"]).isoformat()}">\n'
@@ -349,7 +367,7 @@ def build(now, include_all=False):
 
     # トップ
     counts = {c['slug']: sum(1 for p in live if c['slug'] in p['categories']) for c in site['categories']}
-    catcards = ''.join(f'<a class="cat" href="/category/{quote(s)}/"><span class="ic">{CAT_ICON.get(s, "・")}</span><span><b>{e(cats[s]["name"])}</b><small>{counts.get(s, 0)}記事</small></span></a>' for s in CAT_ORDER if s in cats)
+    catcards = ''.join(f'<a class="cat" href="/category/{quote(s)}/"><span class="ic">{CAT_ICON.get(s, "・")}</span><span><b>{e(cats[s]["name"])}</b><em>{e(CAT_DESC.get(s, ""))}</em><small>{counts.get(s, 0)}記事</small></span></a>' for s in CAT_ORDER if s in cats)
     hubcards = ''.join(f'<a class="hub" href="/{quote(s)}/"><span class="badge">まとめ</span><b>{e(t)} ›</b><span class="d">{e(d)}</span></a>' for s, _, t, d in HUBS)
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': SITE, 'alternateName': '投資夫婦', 'url': BASE + '/', 'inLanguage': 'ja', 'description': site.get('home_description', ''),
            'publisher': publisher, 'potentialAction': {'@type': 'SearchAction', 'target': {'@type': 'EntryPoint', 'urlTemplate': BASE + '/articles/?q={search_term_string}'}, 'query-input': 'required name=search_term_string'}},
@@ -359,12 +377,14 @@ def build(now, include_all=False):
 <div><div class="badges"><span>実際の運用実績を公開</span><span>FP2級・AFP</span><span>投資歴11年</span></div>
 <h1>夫婦の資産形成を、<br><em>実際の数字</em>で確かめる。</h1>
 <p class="lead">新NISA・投資信託・カバードコール・FIRE。投資夫婦が自分の口座の数字と公的なデータをもとに、図とマンガでわかりやすく検証しています。</p>
-<a class="btn" href="/nisa-matome/">まとめから読む</a><a class="btn sub" href="/investment-results-assets/">資産公開を見る</a></div>
+<a class="btn" href="/nisa-matome/">まとめから読む</a><a class="btn sub" href="/investment-results-assets/">資産公開を見る</a>
+<ul class="stats"><li><b>{len(live)}</b>本の記事</li><li><b>毎日</b>更新・見直し</li><li><b>実額</b>で損益を公開</li></ul></div>
 <div class="hero-art"><img src="/wp-content/uploads/2026/12/top-hero-couple.webp" alt="ノートパソコンのグラフを見ながら話す投資夫婦" width="1200" height="900" fetchpriority="high"></div>
 </div></section>
 <main class="wrap">
 <h2 class="sec">何をお探しですか？</h2><div class="cats">{catcards}</div>
 <h2 class="sec">テーマ別のまとめ</h2><div class="hubs">{hubcards}</div>
+<h2 class="sec">まず読んでほしい記事</h2><div class="pgrid pop">{''.join(card(p, cats) for p in [q for s in POPULAR for q in live if q['slug'] == s])}</div>
 <h2 class="sec">新着記事</h2><div class="pgrid">{''.join(card(p, cats) for p in live[:9])}</div>
 <p class="more"><a class="btn sub" href="/articles/">すべての記事を見る（{len(live)}本）</a></p>
 <section class="about-box"><b>このサイトについて</b><p>投資夫婦（FP2級・AFP、投資歴11年）が、新NISA・投資信託・ETFの実際の運用と家計を記録しています。記事は公的な資料と運用会社の公表データで確かめて書いています。詳しくは<a href="/profile/">運営者プロフィール</a>と<a href="/editorial-policy/">編集方針</a>をご覧ください。投資の判断はご自身でお願いします。</p></section>
@@ -409,7 +429,6 @@ def build(now, include_all=False):
         + (f'<image:image><image:loc>{e(pimg[u])}</image:loc></image:image>' if u in pimg else '') + '</url>\n' for u, m in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /preview/\n\nSitemap: {BASE}/sitemap.xml\n')
-    write('CNAME', 'mimikaki.org\n')
     write('ads.txt', 'google.com, pub-8281951139160260, DIRECT, f08c47fec0942fa0\n')
     if not PREFIX:
         write('CNAME', 'mimikaki.org\n')
