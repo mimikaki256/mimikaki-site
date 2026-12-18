@@ -295,14 +295,14 @@ h3.mi26-h3:before,h3.mi26-h3:after{display:none!important;content:none!important
 .tp-talk.wife>p::before{content:"投資夫婦・妻";color:#89664d}
 .tp-talk>p strong{color:#173b5c}
 @media(max-width:620px){.tp-talk{gap:7px;margin:16px 0 20px}.tp-talk::before{width:55px;height:55px;flex-basis:55px}.tp-talk>p{padding:8px 10px 10px!important;font-size:14px!important;line-height:1.75!important}.tp-talk>p::before{font-size:11px}}
-.tp-talk.husband.neutral::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_neutral.webp")}
-.tp-talk.husband.happy::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_happy.webp")}
-.tp-talk.husband.worried::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_worried.webp")}
-.tp-talk.husband.determined::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/husband_determined.webp")}
-.tp-talk.wife.neutral::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_neutral.webp")}
-.tp-talk.wife.happy::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_happy.webp")}
-.tp-talk.wife.worried::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_worried.webp")}
-.tp-talk.wife.surprised::before{background-image:url("https://mimikaki.org/wp-content/uploads/2026/11/wife_surprised.webp")}
+.tp-talk.husband.neutral::before{background-image:url("/wp-content/uploads/2026/11/husband_neutral.webp")}
+.tp-talk.husband.happy::before{background-image:url("/wp-content/uploads/2026/11/husband_happy.webp")}
+.tp-talk.husband.worried::before{background-image:url("/wp-content/uploads/2026/11/husband_worried.webp")}
+.tp-talk.husband.determined::before{background-image:url("/wp-content/uploads/2026/11/husband_determined.webp")}
+.tp-talk.wife.neutral::before{background-image:url("/wp-content/uploads/2026/11/wife_neutral.webp")}
+.tp-talk.wife.happy::before{background-image:url("/wp-content/uploads/2026/11/wife_happy.webp")}
+.tp-talk.wife.worried::before{background-image:url("/wp-content/uploads/2026/11/wife_worried.webp")}
+.tp-talk.wife.surprised::before{background-image:url("/wp-content/uploads/2026/11/wife_surprised.webp")}
 
 /* ポイント投資記事専用：カード・実績・シミュレーター */
 .pt26-cards,.pt26-performance,.pt26-calc,.pt26-note{font-family:Meiryo,'メイリオ',sans-serif;box-sizing:border-box}

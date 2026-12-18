@@ -225,9 +225,20 @@ def prefixed(s):
     return s
 
 
+SITE_ABS = re.compile(r'<(?:a|img|source|video|iframe)\b[^>]*>')
+STYLE_ABS = re.compile(r'(style="[^"]*)')
+
+
+def relativize(s):
+    # Same-site links and images use root-relative URLs, so they work over http and https alike.
+    # <link>/<meta>/JSON-LD keep the absolute https URL (canonical, og:image).
+    s = SITE_ABS.sub(lambda m: re.sub(r'https?://(?:www\.)?mimikaki\.org/', '/', m.group(0)), s)
+    return STYLE_ABS.sub(lambda m: m.group(1).replace('https://mimikaki.org/', '/'), s)
+
+
 def write(path, s):
     if path.endswith('.html'):
-        s = prefixed(s)
+        s = prefixed(relativize(s))
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(s)
