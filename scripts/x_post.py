@@ -4,6 +4,8 @@
 使い方:
   python scripts/x_post.py new     … 新しく公開された記事をお知らせする（1回に1本）
   python scripts/x_post.py queue   … social/x_queue.json の、まだ投稿していない先頭の1件を投稿する
+                                      （URLつきの投稿は料金が高いので、予約リストにはURLを入れない。
+                                        URLをつけるのは新しい記事のお知らせだけ）
   python scripts/x_post.py check   … 予約リストの文字数を確かめるだけ（投稿しない）
   --dry を付けると、投稿せずに内容だけ表示する。
 
@@ -136,6 +138,8 @@ def run_queue(dry):
             continue
         if item.get('not_before') and item['not_before'] > now().strftime('%Y-%m-%d'):
             continue
+        if re.search(r'https?://', item['text']):
+            raise SystemExit(f'queue item {item["id"]} has a URL (URL付きの投稿は料金が高いので外す)')
         tid = tweet(item['text'], dry)
         if tid and not dry:
             item['posted_at'] = now().strftime('%Y-%m-%dT%H:%M:%S')
@@ -155,6 +159,8 @@ def run_check():
         w = weight(item['text'])
         flag = 'NG' if w > 280 else 'ok'
         bad += w > 280
+        if re.search(r'https?://', item['text']):
+            flag = 'NG(URL)'; bad += 1
         assert item['id'] not in ids, item['id']
         ids.add(item['id'])
         print(f'{flag} {w:3}/280 {"済" if item.get("posted_at") else "未"} {item["id"]}')
