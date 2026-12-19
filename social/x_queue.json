@@ -1,0 +1,30 @@
+[
+ {
+  "id": "563a-first-dist",
+  "text": "563A（NASDAQ100のカバードコールETF）で、初めての分配金が入りました。\n\n710口で6,503円（税引後）。そのまま7口買い増して717口に。\n\n717口の損益の推移と、分配金の記録をまとめています。\n#カバードコール #高配当\nhttps://mimikaki.org/563a-nasdaq100-daily-covered-call/"
+ },
+ {
+  "id": "boj-15",
+  "text": "日銀が政策金利を1.5％程度へ。\n\n三菱UFJ銀行の普通預金は2027年2月1日から0.50％→0.60％。100万円なら、増える利息は税引後で年約800円です。\n\n住宅ローン・投資信託への影響も金額で確認しました。\nhttps://mimikaki.org/boj-rate-hike-1-5-percent/"
+ },
+ {
+  "id": "vti-switch",
+  "text": "楽天VTIとS&P500のファンド、直近3年の成績は＋78.2％と＋79.5％（11月末）。ほぼ同じです。\n\n投資夫婦の楽天VTIは評価益＋約890万円。特定口座で含み益が大きいなら、安いファンドへの乗り換えは損になりやすい理由を計算しました。\nhttps://mimikaki.org/rakuten-vti-results-switch/"
+ },
+ {
+  "id": "nisa-restore",
+  "text": "新NISAで売った枠が戻るのは「翌年」。金額は売った値段ではなく「買った値段」の分です。\n\n3倍に値上がりした投資信託を240万円分売っても、戻る枠は80万円。\n\n取り崩しの前に知っておきたいルールを図にしました。\n#新NISA\nhttps://mimikaki.org/nisa-limit-restore-after-sale/"
+ },
+ {
+  "id": "aristocrats-it",
+  "text": "S&P500・全米株式・オルカンは、中身の3〜5割近くがIT企業。配当貴族は約3％です。\n\n投資夫婦は分散のために配当貴族を持っています。組み合わせたときのIT企業の割合がわかる計算ツールつき。\nhttps://mimikaki.org/tracers-sp500-dividend-aristocrats/"
+ },
+ {
+  "id": "sekai-best",
+  "text": "「世界のベスト」は100万円で毎月約1.7万円の分配金。\n\nでも運用報告書を6年分集計すると、為替ヘッジありの分配は平均月約54円。差を埋めていたのは円安でした。\n\n分配金生活と、自分で売る方法を比べています。\nhttps://mimikaki.org/sekai-no-best-dividend-review/"
+ },
+ {
+  "id": "tools-15",
+  "text": "FIREに必要な資金、iDeCoの節税額、NISAで売った枠がいくら戻るか…\n\n記事の中にあった計算ツール15本を、1ページにまとめました。自分の数字を入れて試せます。\nhttps://mimikaki.org/tools/"
+ }
+]

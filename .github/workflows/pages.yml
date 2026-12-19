@@ -4,7 +4,8 @@ on:
     branches: [main]
   schedule:
     # 毎朝7:00（日本時間）に再ビルドして、予約した記事を公開する
-    - cron: '0 22 * * *'
+    - cron: '7 22 * * *'
+    - cron: '37 23 * * *'
   workflow_dispatch:
 permissions:
   contents: read
