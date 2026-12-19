@@ -9,10 +9,13 @@
   python scripts/x_post.py check   … 予約リストの文字数を確かめるだけ（投稿しない）
   --dry を付けると、投稿せずに内容だけ表示する。
 
-鍵は環境変数 X_API_KEY / X_API_SECRET / X_ACCESS_TOKEN / X_ACCESS_TOKEN_SECRET
-（GitHub の Secrets）から読む。鍵がなければ投稿せずに終わる。
+認証は OAuth 2.0（2026年12月以降に作ったXのアプリは OAuth 1.0a が使えない）。
+GitHub の Secrets：X_CLIENT_ID / X_CLIENT_SECRET / X_REFRESH_TOKEN / GH_SECRETS_TOKEN。
+X の refresh token は使うたびに新しいものに替わるので、受け取った新しい refresh token を
+すぐに `gh secret set X_REFRESH_TOKEN` で保存してから投稿する（保存できなければ投稿しない）。
+鍵がなければ投稿せずに終わる。最初の refresh token は scripts/x_auth.ps1 で作る。
 """
-import base64, datetime, hashlib, hmac, json, os, re, secrets, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,16 +60,40 @@ def posted_today(state):
     return sum(1 for h in state.get('history', []) if h['at'].startswith(today))
 
 
-def oauth_header(method, url, keys):
-    ck, cs, tk, ts = keys
-    p = {'oauth_consumer_key': ck, 'oauth_nonce': secrets.token_hex(16),
-         'oauth_signature_method': 'HMAC-SHA1', 'oauth_timestamp': str(int(time.time())),
-         'oauth_token': tk, 'oauth_version': '1.0'}
-    q = lambda s: urllib.parse.quote(s, safe='~')
-    base = '&'.join([method, q(url), q('&'.join(f'{q(k)}={q(v)}' for k, v in sorted(p.items())))])
-    key = f'{q(cs)}&{q(ts)}'
-    p['oauth_signature'] = base64.b64encode(hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return 'OAuth ' + ', '.join(f'{q(k)}="{q(v)}"' for k, v in sorted(p.items()))
+TOKEN_URL = 'https://api.x.com/2/oauth2/token'
+
+
+def mask(v):
+    if os.environ.get('GITHUB_ACTIONS') and v:
+        print(f'::add-mask::{v}', flush=True)
+
+
+def access_token():
+    cid, csec, rt = (os.environ.get(k, '') for k in ('X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN'))
+    if not (cid and csec and rt):
+        return None
+    basic = base64.b64encode(f'{cid}:{csec}'.encode()).decode()
+    data = urllib.parse.urlencode({'grant_type': 'refresh_token', 'refresh_token': rt}).encode()
+    req = urllib.request.Request(TOKEN_URL, data=data, method='POST', headers={
+        'Authorization': f'Basic {basic}', 'Content-Type': 'application/x-www-form-urlencoded'})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            tok = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f'X token refresh failed {e.code}: {e.read().decode()[:300]}'
+                         ' （X_REFRESH_TOKEN が古い可能性。scripts/x_auth.ps1 で作り直す）')
+    at, new_rt = tok.get('access_token'), tok.get('refresh_token')
+    mask(at); mask(new_rt)
+    if new_rt and new_rt != rt:
+        # 古い refresh token はもう使えないので、投稿より先に保存する
+        import subprocess
+        repo = os.environ.get('GITHUB_REPOSITORY', 'mimikaki256/mimikaki-site')
+        r = subprocess.run(['gh', 'secret', 'set', 'X_REFRESH_TOKEN', '--repo', repo],
+                           input=new_rt, text=True, capture_output=True)
+        if r.returncode != 0:
+            raise SystemExit('新しい refresh token を保存できなかったので、投稿しませんでした: ' + r.stderr[:300])
+        print('refresh token saved')
+    return at
 
 
 def tweet(text, dry):
@@ -76,13 +103,12 @@ def tweet(text, dry):
     print(f'--- ({w}/280)\n{text}\n---')
     if dry:
         return 'dry-run'
-    keys = [os.environ.get(k, '') for k in ('X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET')]
-    if not all(keys):
+    at = access_token()
+    if not at:
         print('X の鍵が登録されていないので、投稿しませんでした。')
         return None
     req = urllib.request.Request(API, data=json.dumps({'text': text}).encode(), method='POST',
-                                 headers={'Authorization': oauth_header('POST', API, keys),
-                                          'Content-Type': 'application/json'})
+                                 headers={'Authorization': f'Bearer {at}', 'Content-Type': 'application/json'})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             body = json.loads(r.read().decode())
