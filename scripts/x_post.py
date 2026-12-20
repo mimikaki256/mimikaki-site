@@ -177,6 +177,18 @@ def run_queue(dry):
     print('queue is empty')
 
 
+
+def run_status():
+    """登録した鍵がそろっているかだけを表示する（値は表示しない）。"""
+    for k in ('X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'GH_TOKEN'):
+        print(f'{k}: {"登録あり" if os.environ.get(k) else "未登録"}')
+    if os.environ.get('GH_TOKEN') and os.environ.get('GITHUB_REPOSITORY'):
+        import subprocess
+        r = subprocess.run(['gh', 'api', f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/secrets", '--jq', '.secrets[].name'],
+                           capture_output=True, text=True)
+        print('GH_SECRETS_TOKEN で Secrets を読めるか:', 'OK' if r.returncode == 0 else 'NG（権限を確認）')
+        if r.returncode == 0: print('登録されている名前:', ' '.join(r.stdout.split()))
+
 def run_check():
     q = load(QUEUE, [])
     ids = set()
@@ -198,4 +210,4 @@ def run_check():
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'check'
     dry = '--dry' in sys.argv
-    {'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'check': run_check}[mode]()
+    {'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'check': run_check, 'status': run_status}[mode]()

@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'new（新しい記事）または queue（予約リスト）'
+        description: 'new（新しい記事）・queue（予約リスト）・status（鍵の確認）'
         default: 'queue'
       dry:
         description: 'true なら投稿せずに内容だけ表示'
