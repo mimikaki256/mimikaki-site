@@ -187,7 +187,13 @@ def run_status():
         r = subprocess.run(['gh', 'api', f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/secrets", '--jq', '.secrets[].name'],
                            capture_output=True, text=True)
         print('GH_SECRETS_TOKEN で Secrets を読めるか:', 'OK' if r.returncode == 0 else 'NG（権限を確認）')
-        if r.returncode == 0: print('登録されている名前:', ' '.join(r.stdout.split()))
+        if r.returncode == 0:
+            want = {'X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'GH_SECRETS_TOKEN'}
+            names = set(r.stdout.split())
+            print('そろっている名前:', ' '.join(sorted(names & want)) or 'なし')
+            print('足りない名前:', ' '.join(sorted(want - names)) or 'なし')
+            # 想定外の名前は、値を名前欄に入れた可能性があるので、名前そのものは表示しない
+            print('想定外の名前の数:', len(names - want))
 
 def run_check():
     q = load(QUEUE, [])
