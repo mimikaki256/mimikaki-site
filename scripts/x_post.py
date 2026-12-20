@@ -201,8 +201,9 @@ def run_status():
         r = subprocess.run(['gh', 'api', f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/secrets", '--jq', '.secrets[].name'],
                            capture_output=True, text=True)
         print('GH_SECRETS_TOKEN で Secrets を読めるか:', 'OK' if r.returncode == 0 else 'NG（権限を確認）')
-        ok, _ = can_save_secret()
+        ok, err = can_save_secret()
         print('GH_SECRETS_TOKEN で Secrets に書き込めるか:', 'OK' if ok else 'NG（Secrets の権限を Read and write に）')
+        if not ok: print('  エラー:', err.strip())
         if r.returncode == 0:
             want = {'X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'GH_SECRETS_TOKEN'}
             names = set(r.stdout.split()) - {'X_WRITE_CHECK'}
