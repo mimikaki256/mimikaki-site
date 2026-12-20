@@ -68,10 +68,24 @@ def mask(v):
         print(f'::add-mask::{v}', flush=True)
 
 
+
+def can_save_secret():
+    """X の refresh token を使う前に、GitHub の Secrets に書き込めるかを確かめる。
+    書き込めないまま refresh すると、古い token は無効になり、新しい token も保存できず失われるため。"""
+    import subprocess
+    repo = os.environ.get('GITHUB_REPOSITORY', 'mimikaki256/mimikaki-site')
+    r = subprocess.run(['gh', 'secret', 'set', 'X_WRITE_CHECK', '--repo', repo],
+                       input='ok', text=True, capture_output=True)
+    return r.returncode == 0, r.stderr[:300]
+
 def access_token():
     cid, csec, rt = (os.environ.get(k, '') for k in ('X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN'))
     if not (cid and csec and rt):
         return None
+    ok, err = can_save_secret()
+    if not ok:
+        raise SystemExit('GH_SECRETS_TOKEN で Secrets に書き込めないので、X の鍵には触らずに止めました'
+                         '（合鍵の Secrets の権限を Read and write に）: ' + err)
     basic = base64.b64encode(f'{cid}:{csec}'.encode()).decode()
     data = urllib.parse.urlencode({'grant_type': 'refresh_token', 'refresh_token': rt}).encode()
     req = urllib.request.Request(TOKEN_URL, data=data, method='POST', headers={
@@ -187,9 +201,11 @@ def run_status():
         r = subprocess.run(['gh', 'api', f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/secrets", '--jq', '.secrets[].name'],
                            capture_output=True, text=True)
         print('GH_SECRETS_TOKEN で Secrets を読めるか:', 'OK' if r.returncode == 0 else 'NG（権限を確認）')
+        ok, _ = can_save_secret()
+        print('GH_SECRETS_TOKEN で Secrets に書き込めるか:', 'OK' if ok else 'NG（Secrets の権限を Read and write に）')
         if r.returncode == 0:
             want = {'X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'GH_SECRETS_TOKEN'}
-            names = set(r.stdout.split())
+            names = set(r.stdout.split()) - {'X_WRITE_CHECK'}
             print('そろっている名前:', ' '.join(sorted(names & want)) or 'なし')
             print('足りない名前:', ' '.join(sorted(want - names)) or 'なし')
             # 想定外の名前は、値を名前欄に入れた可能性があるので、名前そのものは表示しない
