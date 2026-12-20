@@ -21,10 +21,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / 'social' / 'x_queue.json'
 STATE = ROOT / 'social' / 'x_state.json'
+CASUAL = ROOT / 'social' / 'x_casual.json'  # 記事の紹介ではない、ふだんのつぶやき
 SITE = 'https://mimikaki.org/'
 JST = datetime.timezone(datetime.timedelta(hours=9))
 API = 'https://api.x.com/2/tweets'
-MAX_PER_DAY = 2
+MAX_PER_DAY = 3        # 1日の合計（記事のお知らせ・記事の紹介・つぶやき）
+MAX_CASUAL_PER_DAY = 1 # そのうち、つぶやきは1日1件まで
 
 
 def weight(text):
@@ -192,6 +194,38 @@ def run_queue(dry):
 
 
 
+def casual_today(state):
+    today = now().strftime('%Y-%m-%d')
+    return sum(1 for h in state.get('history', []) if h.get('kind') == 'casual' and h.get('at', '').startswith(today))
+
+
+def run_casual(dry):
+    """ふだんのつぶやきを1件投稿する。not_before より前・not_after を過ぎたものは使わない。"""
+    state = load(STATE, {})
+    q = load(CASUAL, [])
+    if posted_today(state) >= MAX_PER_DAY or casual_today(state) >= MAX_CASUAL_PER_DAY:
+        print('today limit reached'); return
+    today = now().strftime('%Y-%m-%d')
+    for item in q:
+        if item.get('posted_at'):
+            continue
+        if item.get('not_before') and item['not_before'] > today:
+            continue
+        if item.get('not_after') and item['not_after'] < today:
+            continue
+        if re.search(r'https?://', item['text']):
+            raise SystemExit(f'casual item {item["id"]} has a URL')
+        tid = tweet(item['text'], dry)
+        if tid and not dry:
+            item['posted_at'] = now().strftime('%Y-%m-%dT%H:%M:%S')
+            item['tweet_id'] = tid
+            save(CASUAL, q)
+            record(state, 'casual', item['id'], tid, item['text'])
+            save(STATE, state)
+        return
+    print('casual queue is empty')
+
+
 def run_status():
     """登録した鍵がそろっているかだけを表示する（値は表示しない）。"""
     for k in ('X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'GH_TOKEN'):
@@ -213,9 +247,10 @@ def run_status():
             print('想定外の名前の数:', len(names - want))
 
 def run_check():
-    q = load(QUEUE, [])
+    q = load(QUEUE, []) + load(CASUAL, [])
     ids = set()
     bad = 0
+    today = now().strftime('%Y-%m-%d')
     for item in q:
         w = weight(item['text'])
         flag = 'NG' if w > 280 else 'ok'
@@ -225,7 +260,9 @@ def run_check():
         assert item['id'] not in ids, item['id']
         ids.add(item['id'])
         print(f'{flag} {w:3}/280 {"済" if item.get("posted_at") else "未"} {item["id"]}')
-    print('unposted', sum(1 for i in q if not i.get('posted_at')))
+    for name, lst in (('queue', load(QUEUE, [])), ('casual', load(CASUAL, []))):
+        live = [i for i in lst if not i.get('posted_at') and not (i.get('not_after') and i['not_after'] < today)]
+        print(f'unposted {name}', len(live))
     if bad:
         raise SystemExit(1)
 
@@ -233,4 +270,4 @@ def run_check():
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'check'
     dry = '--dry' in sys.argv
-    {'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'check': run_check, 'status': run_status}[mode]()
+    {'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'casual': lambda: run_casual(dry), 'check': run_check, 'status': run_status}[mode]()

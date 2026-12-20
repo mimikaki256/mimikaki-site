@@ -7,10 +7,12 @@ on:
   schedule:
     # 毎晩21時ごろ（日本時間）に、予約リストから1件投稿する（混み合う00分を避ける）
     - cron: '13 12 * * *'
+    # 毎日12時半ごろ（日本時間）に、ふだんのつぶやきを1件投稿する
+    - cron: '27 3 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'new（新しい記事）・queue（予約リスト）・status（鍵の確認）'
+        description: 'new（新しい記事）・queue（予約リスト）・casual（つぶやき）・status（鍵の確認）'
         default: 'queue'
       dry:
         description: 'true なら投稿せずに内容だけ表示'
@@ -40,6 +42,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_run" ]; then MODE=new; DRY=false;
+          elif [ "${{ github.event.schedule }}" = "27 3 * * *" ]; then MODE=casual; DRY=false;
           elif [ "${{ github.event_name }}" = "schedule" ]; then MODE=queue; DRY=false;
           else MODE="${{ inputs.mode }}"; DRY="${{ inputs.dry }}"; fi
           ARGS="$MODE"; [ "$DRY" = "true" ] && ARGS="$ARGS --dry"
