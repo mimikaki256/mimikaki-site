@@ -58,7 +58,8 @@
   "triple-nasdaq100-monthly-10000",
   "trust-fee-difference-20-years",
   "tsumitate-investment-contribution-power",
-  "year-end-money-checklist-2026"
+  "year-end-money-checklist-2026",
+  "junior-nisa-balance-kodomo-nisa"
  ],
  "history": [
   {
@@ -67,6 +68,13 @@
    "key": "563a-first-dist",
    "id": "2134613113164927451",
    "text": "563A（NASDAQ100のカバードコールETF）で、初めての分配金が入りました。\n\n710口で6,503円（税引後）。そのまま7口買い増して717口に。\n\n717口の損益の推移と、分配金の記録をまとめています。\n\n詳しくはプロフィールのブログで👇\n#カバードコール #高配当"
+  },
+  {
+   "at": "2026-12-20T20:39:46",
+   "kind": "new",
+   "key": "junior-nisa-balance-kodomo-nisa",
+   "id": "2134614733714292905",
+   "text": "【新しい記事】\nジュニアNISAの残高はどうする？18歳まで非課税で持つか、払い出してこどもNISAか\n\nhttps://mimikaki.org/junior-nisa-balance-kodomo-nisa/"
   }
  ]
 }
