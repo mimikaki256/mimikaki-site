@@ -59,7 +59,8 @@
   "trust-fee-difference-20-years",
   "tsumitate-investment-contribution-power",
   "year-end-money-checklist-2026",
-  "junior-nisa-balance-kodomo-nisa"
+  "junior-nisa-balance-kodomo-nisa",
+  "pension-deferral-nisa-bridge"
  ],
  "history": [
   {
@@ -82,6 +83,13 @@
    "key": "boj-15",
    "id": "2134698778582044837",
    "text": "【金額で確認】日銀の利上げ（政策金利1.5％程度）\n\n・普通預金：0.50％→0.60％（三菱UFJ、2027年2月1日から）\n・100万円の利息：税引後で年約800円増\n・変動金利3,000万円・30年：月約3,600円増の見込み\n\n全期間固定1.0％のわが家への影響も確かめました。\n\n詳しくはプロフィールのブログで👇"
+  },
+  {
+   "at": "2026-12-21T09:20:07",
+   "kind": "new",
+   "key": "pension-deferral-nisa-bridge",
+   "id": "2134806080089686243",
+   "text": "【新しい記事】\n年金は何歳から受け取る？繰下げで最大84％増、NISAでつなぐ考え方を図で解説\n\nhttps://mimikaki.org/pension-deferral-nisa-bridge/"
   }
  ]
 }
