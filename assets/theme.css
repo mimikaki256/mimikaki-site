@@ -1,0 +1,34 @@
+/* デザイン案A「ノート・手帳風」（2026-12-21 ユーザー決定）。見出し用フォントは head の <link> で読み込む */
+:root{--bg:#f4efe4;--surface:#fffdf8;--ink:#1f2a44;--ink2:#3d4660;--muted:#7a7f8c;--line:#e6ddca;--line2:#d8cdb5;--brand:#1f3b6e;--brand-d:#152a50;--brand-50:#fff6dc;--brand-100:#f3e3b5;--radius:18px}
+body{background:var(--bg) repeating-linear-gradient(0deg,transparent 0 31px,rgba(31,59,110,.035) 31px 32px)}
+h1,h2,h3,.logo .ttl,.hero h1,h2.sec,.hub b,.cat b,.pcard h3,.btn{font-family:"Zen Maru Gothic",var(--font)!important}
+header.site{background:#fffdf8;border-bottom:2px dashed var(--line2)}
+.logo .mark{background:#f2b93b;color:#1f2a44;border-radius:50%;transform:rotate(-6deg)}
+nav.gnav a.feat{color:#1f3b6e}
+.hero{background:transparent!important}
+.hero .wrap{position:relative;background:#fffdf8;border-radius:6px;box-shadow:0 10px 30px rgba(60,45,20,.12);margin-top:26px;transform:rotate(-.6deg)}
+.hero .wrap::before{content:"";position:absolute;top:-12px;left:40px;width:110px;height:26px;background:repeating-linear-gradient(45deg,#9fd0ee 0 8px,#b9def3 8px 16px);opacity:.85;transform:rotate(-4deg)}
+.hero h1 em{color:#1f2a44;background:linear-gradient(transparent 62%,#f6d36b 62%)}
+.btn{background:#1f3b6e;border-radius:999px;box-shadow:0 3px 0 #0f2140}
+.btn.sub{background:#fffdf8;color:#1f3b6e;border:2px solid #1f3b6e;box-shadow:none}
+.stats li{background:#fff7e0;border:1px solid #f0dca0}
+h2.sec::before{width:22px;height:22px;border-radius:0;background:none;content:"★";color:#f2b93b;font-size:20px;line-height:22px}
+h2.sec{border-bottom:2px dashed #f0b2a8;padding-bottom:8px}
+.hub{border-top:0;border:1px solid var(--line);box-shadow:0 6px 18px rgba(60,45,20,.08);position:relative}
+.hub::before{content:"";position:absolute;top:-9px;left:18px;width:60px;height:18px;background:#f6d36b;opacity:.8;transform:rotate(-3deg)}
+.pcard,.cat{border:1px solid var(--line);box-shadow:0 6px 18px rgba(60,45,20,.07)}
+.chip,.badge{background:#fff1c9!important;color:#6b4e00!important}
+body.single-post .entry-content h2.wp-block-heading{background:#fffdf8!important;border-left:0!important;border-bottom:3px solid #f6d36b!important;color:#1f2a44!important;-webkit-text-fill-color:#1f2a44!important;font-family:"Zen Maru Gothic",var(--font)!important;border-radius:0!important;padding:10px 4px!important}
+article.post{background:#fffdf8}
+.hero{overflow:hidden}
+.hero .wrap{max-width:1040px}
+/* 記事上の日付：1〜2行にまとめる */
+article.post .ahead p.dates{font-size:12.5px!important;line-height:1.6!important;margin:6px 0 4px!important;gap:2px 12px}
+article.post .ahead p.dates span{margin:0}
+/* 図の大きな数字・短い語の途中で折り返さない */
+.entry-content div[style*="font-size:22px"],.entry-content div[style*="font-size:14.5px"]{word-break:keep-all;overflow-wrap:anywhere}
+/* 固定ページ（まとめ）も紙の上に */
+body.page article.post{background:#fffdf8}
+footer.site{border-top:2px dashed var(--line2)}
+body.single-post article.post .entry-content h2.wp-block-heading,body.single-post article.post .entry-content h2.cc-post-h2{background:#fffdf8!important;border-left:0!important;border-bottom:3px solid #f6d36b!important;color:#1f2a44!important;-webkit-text-fill-color:#1f2a44!important;font-family:"Zen Maru Gothic",var(--font)!important;border-radius:0!important;padding:10px 4px!important}
+nav.toc{background:#fffaf0!important;border-color:var(--line)!important}

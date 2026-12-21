@@ -96,6 +96,8 @@ def head(title, desc, canon, og_type='website', image=None, jsonld=None, noindex
 <link rel="icon" href="/wp-content/uploads/2026/11/cropped-bd4e07dd278eca3752304d284dd7cecf-32x32.png" sizes="32x32">
 <link rel="icon" href="/wp-content/uploads/2026/11/cropped-bd4e07dd278eca3752304d284dd7cecf-192x192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/wp-content/uploads/2026/11/cropped-bd4e07dd278eca3752304d284dd7cecf-180x180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={VER}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA}');</script>
@@ -271,7 +273,7 @@ def build(now, include_all=False):
     # 静的ファイル
     shutil.copytree(os.path.join(ROOT, 'public'), OUT, dirs_exist_ok=True)
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
-    css = ''.join(open(f, encoding='utf-8').read() + '\n' for f in [os.path.join(ROOT, 'assets', n) for n in ('base.css', 'wp-blocks.css', 'article-legacy.css', 'article.css', 'polish.css')])
+    css = ''.join(open(f, encoding='utf-8').read() + '\n' for f in [os.path.join(ROOT, 'assets', n) for n in ('base.css', 'wp-blocks.css', 'article-legacy.css', 'article.css', 'polish.css', 'theme.css')])
     open(os.path.join(OUT, 'assets/site.css'), 'w', encoding='utf-8').write(css)
 
     org = {'@type': 'Person', 'name': '投資夫婦', 'url': f'{BASE}/profile/', 'description': '投資歴11年・FP2級・AFPの夫婦。投資信託の長期積立が中心。',
