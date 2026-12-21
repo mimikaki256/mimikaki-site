@@ -112,11 +112,54 @@ def access_token():
     return at
 
 
+MODE_FILE = ROOT / 'social' / 'x_mode.json'
+OWNER = 'mimikaki256'
+
+
+def delivery():
+    """api（X に自動で投稿）か draft（下書きをメールで届け、管理人が投稿）か。
+    リポジトリの変数 X_DELIVERY で決められる。クレジットが切れたら自動で draft に切り替わる。"""
+    v = (os.environ.get('X_DELIVERY') or '').strip().lower()
+    if v in ('api', 'draft'):
+        return v
+    return load(MODE_FILE, {}).get('delivery', 'api')
+
+
+def switch_to_draft(reason):
+    save(MODE_FILE, {'delivery': 'draft', 'since': now().strftime('%Y-%m-%dT%H:%M:%S'), 'reason': reason})
+    print('X のクレジットが使えないため、これからは下書きをメールで届ける方式に切り替えます:', reason)
+
+
+def draft(text, dry):
+    """GitHub の Issue に下書きを作る。管理人に @メンションするので、GitHub からメールで届く。
+    本文の「Xで開く」を押すと、文章が入った状態で X の投稿画面が開く。"""
+    intent = 'https://x.com/intent/post?text=' + urllib.parse.quote(text)
+    title = f'【Xに投稿】{now().strftime("%m/%d %H:%M")} ' + text.splitlines()[0][:30]
+    body = (f'@{OWNER} Xに投稿する下書きです。\n\n'
+            f'**[▶ Xで開く（文章が入った状態で投稿画面が開きます）]({intent})**\n\n'
+            f'うまく開かないときは、下の文章をコピーして投稿してください。\n\n```\n{text}\n```\n\n'
+            '投稿したら、この Issue を閉じてください（Close issue）。')
+    if dry:
+        print('[draft dry-run]', title); return 'draft-dry'
+    tok = os.environ.get('ISSUE_TOKEN'); repo = os.environ.get('GITHUB_REPOSITORY')
+    if not tok or not repo:
+        raise SystemExit('ISSUE_TOKEN / GITHUB_REPOSITORY がないので、下書きを作れませんでした')
+    req = urllib.request.Request(f'https://api.github.com/repos/{repo}/issues', method='POST',
+                                 data=json.dumps({'title': title, 'body': body, 'labels': ['x-draft']}).encode(),
+                                 headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        n = json.loads(r.read().decode())['number']
+    print('draft issue', n)
+    return f'draft-{n}'
+
+
 def tweet(text, dry):
     w = weight(text)
     if w > 280:
         raise SystemExit(f'too long ({w}/280): {text}')
     print(f'--- ({w}/280)\n{text}\n---')
+    if delivery() == 'draft':
+        return draft(text, dry)
     if dry:
         return 'dry-run'
     at = access_token()
@@ -129,7 +172,11 @@ def tweet(text, dry):
         with urllib.request.urlopen(req, timeout=30) as r:
             body = json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
-        raise SystemExit(f'X API error {e.code}: {e.read().decode()[:500]}')
+        msg = e.read().decode()[:500]
+        if e.code == 402 or (e.code == 429 and 'usage-capped' in msg):
+            switch_to_draft(f'{e.code} {msg[:200]}')
+            return draft(text, dry)
+        raise SystemExit(f'X API error {e.code}: {msg}')
     tid = body.get('data', {}).get('id')
     print('posted', tid)
     return tid
@@ -228,6 +275,7 @@ def run_casual(dry):
 
 def run_status():
     """登録した鍵がそろっているかだけを表示する（値は表示しない）。"""
+    print('投稿の方式:', {'api': 'X に自動で投稿', 'draft': '下書きをメールで届ける（管理人が投稿）'}[delivery()])
     for k in ('X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN', 'GH_TOKEN'):
         print(f'{k}: {"登録あり" if os.environ.get(k) else "未登録"}')
     if os.environ.get('GH_TOKEN') and os.environ.get('GITHUB_REPOSITORY'):
@@ -270,4 +318,5 @@ def run_check():
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'check'
     dry = '--dry' in sys.argv
-    {'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'casual': lambda: run_casual(dry), 'check': run_check, 'status': run_status}[mode]()
+    {'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'casual': lambda: run_casual(dry), 'check': run_check, 'status': run_status,
+     'drafttest': lambda: draft('【テスト】下書きメールの届き方の確認です。これは投稿しなくて大丈夫です。', dry)}[mode]()

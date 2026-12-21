@@ -12,13 +12,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'new（新しい記事）・queue（予約リスト）・casual（つぶやき）・status（鍵の確認）'
+        description: 'new（新しい記事）・queue（予約リスト）・casual（つぶやき）・status（鍵の確認）・drafttest（下書きメールの試し）'
         default: 'queue'
       dry:
         description: 'true なら投稿せずに内容だけ表示'
         default: 'true'
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: x-post
   cancel-in-progress: false
@@ -40,6 +41,10 @@ jobs:
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           # 使うたびに替わる refresh token を保存するための、Secrets を書き換えられるトークン
           GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          # X のクレジットが切れたあとに、下書き（Issue）を作るためのトークン
+          ISSUE_TOKEN: ${{ github.token }}
+          # api か draft。リポジトリの Variables で X_DELIVERY=draft にすると、すぐ下書き方式になる
+          X_DELIVERY: ${{ vars.X_DELIVERY }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_run" ]; then MODE=new; DRY=false;
           elif [ "${{ github.event.schedule }}" = "27 3 * * *" ]; then MODE=casual; DRY=false;
