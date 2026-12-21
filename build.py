@@ -357,6 +357,10 @@ def build(now, include_all=False):
 </article>
 </main>
 {footer()}'''
+        if p.get('status') == 'draft':
+            # 下書きの固定ページは /preview/スラッグ/ に検索よけ付きで書き出し、サイトマップにも出さない
+            write(f'preview/{p["slug"]}/index.html', head(p.get('head_title') or p['title'], p['description'], canon, 'website', None, ld, noindex=True) + body)
+            continue
         write(f'{p["slug"]}/index.html', head(p.get('head_title') or p['title'], p['description'], canon, 'website', None, ld) + body)
 
     # カテゴリー
@@ -431,7 +435,7 @@ def build(now, include_all=False):
     # sitemap.xml
     urls = [(BASE + '/', live[0]['modified'] if live else None)]
     urls += [(url(p['slug']), p['modified']) for p in live]
-    urls += [(url(p['slug']), p['modified']) for p in pages]
+    urls += [(url(p['slug']), p['modified']) for p in pages if p.get('status') != 'draft']
     urls += [(BASE + '/articles/', live[0]['modified'] if live else None)]
     urls += [(caturl(c['slug']), max([p['modified'] for p in live if c['slug'] in p['categories']] or [None])) for c in site['categories']]
     pimg = {url(p['slug']): BASE + webp(p['featured']['src']) for p in live if p.get('featured')}
