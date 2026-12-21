@@ -60,7 +60,8 @@
   "tsumitate-investment-contribution-power",
   "year-end-money-checklist-2026",
   "junior-nisa-balance-kodomo-nisa",
-  "pension-deferral-nisa-bridge"
+  "pension-deferral-nisa-bridge",
+  "ideco-optimal-contribution-tax-deductions"
  ],
  "history": [
   {
@@ -104,6 +105,13 @@
    "key": "vti-switch",
    "id": "2135118385184637255",
    "text": "楽天VTIから、もっと安いファンドに乗り換える？\n\n3年の成績は楽天VTI＋78.2％、S&P500のファンド＋79.5％（11月末）でほぼ同じ。\n特定口座で含み益が大きいと、乗り換えは損になりやすいと計算で出ました。\n\nあなたは乗り換える派？そのまま派？\n\n詳しくはプロフィールのブログで👇"
+  },
+  {
+   "at": "2026-12-22T08:33:13",
+   "kind": "new",
+   "key": "ideco-optimal-contribution-tax-deductions",
+   "id": "2135156667373203750",
+   "text": "【新しい記事】\niDeCoの節税に最適な掛金は？住宅ローン控除・ふるさと納税と重ねると「節税しきれない」理由\n\nhttps://mimikaki.org/ideco-optimal-contribution-tax-deductions/"
   }
  ]
 }
