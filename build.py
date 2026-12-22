@@ -290,6 +290,8 @@ def build(now, include_all=False):
     drafts = [p for p in posts if p.get('status') == 'draft']
     live = [p for p in posts if p.get('status') != 'draft' and (include_all or jdate(p['date']) <= now)]
     live.sort(key=lambda p: p['date'], reverse=True)
+    # 予約中（公開日前）の記事も、下書きと同じく /preview/ で確認できるようにする
+    drafts += [p for p in posts if p.get('status') != 'draft' and p not in live]
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -309,7 +311,7 @@ def build(now, include_all=False):
 
     # 記事
     for i, p in enumerate(live + drafts):
-        is_draft = p.get('status') == 'draft'
+        is_draft = p in drafts
         cat = cats.get(p['categories'][0]) if p['categories'] else None
         canon = url(p['slug'])
         img = BASE + p['featured']['src'] if p.get('featured') else None
