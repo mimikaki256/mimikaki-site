@@ -134,6 +134,24 @@ def xfollow():
             f'<a class="xbtn" href="https://x.com/intent/follow?screen_name={X_HANDLE}" target="_blank" rel="noopener">{XLOGO}@{X_HANDLE} をフォロー</a></aside>')
 
 
+AFF = {}
+
+
+def afbox(p):
+    # アフィリエイトの枠。content/affiliates.json の enabled が false の間は何も出さない（AFF_FORCE=1 で手元確認用に表示）
+    if not (AFF.get('enabled') or os.environ.get('AFF_FORCE') == '1'):
+        return ''
+    out = ''
+    for k in AFF.get('placements', {}).get(p['slug'], []):
+        g = AFF.get('programs', {}).get(k)
+        if not g:
+            continue
+        out += (f'<aside class="afbox"><div class="afhead"><span class="pr">PR</span>{e(g["title"])}</div>'
+                f'<p>{e(g["note"])}</p><div class="afban">{g["banner"]}</div>'
+                f'<p class="aflink">{g["text"]}{e(g.get("button", ""))}</p></aside>')
+    return out
+
+
 def xshare(p, where):
     t = quote(p['title'], safe='')
     u = quote(url(p['slug']), safe='')
@@ -283,6 +301,10 @@ def build(now, include_all=False):
     VER = asset_ver()
     site, posts, pages = load()
     X_HANDLE = site.get('x_handle', '')
+    af = os.path.join(ROOT, 'content/affiliates.json')
+    AFF.clear()
+    if os.path.exists(af):
+        AFF.update(json.load(open(af, encoding='utf-8')))
     PREFIX = site.get('path_prefix', '').rstrip('/')
     cats = {c['slug']: c for c in site['categories']}
     FOOT_CATS[:] = [(s, cats[s]['name']) for s in CAT_ORDER if s in cats]
@@ -350,7 +372,7 @@ def build(now, include_all=False):
 <div class="entry-content">
 {pbody}
 </div>
-{xshare(p, 'end')}
+{afbox(p)}{xshare(p, 'end')}
 </article>
 {author_box()}
 {xfollow()}

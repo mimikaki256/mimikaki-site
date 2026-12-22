@@ -1,0 +1,37 @@
+{
+ "enabled": false,
+ "_memo": "アドセンス承認までは enabled=false（広告は出ない）。承認後に true にする。ASPのコードは改変しないでそのまま入れる。",
+ "programs": {
+  "triauto": {
+   "title": "投資夫婦が使っている口座",
+   "note": "投資夫婦は、トライオートCFD（インヴァスト証券）でCHPYを運用しています。CFDは証拠金を使う取引で、相場の動きによっては大きな損失が出ることがあります。",
+   "banner": "<a href=\"https://www.tcs-asp.net/alink?AC=C98432&LC=INV16&SQ=0&isq=208\"><img src=\"https://img.tcs-asp.net/imagesender?ac=C98432&lc=INV16&isq=208&psq=0\" border=\"0\" alt=\"トライオートCFD\"></a>",
+   "text": "<a href=\"https://www.tcs-asp.net/alink?AC=C98432&LC=INV16&SQ=0&isq=100\" title=\"\">トライオートCFD</a>",
+   "button": "の公式サイトを見る"
+  },
+  "coincheck": {
+   "title": "投資夫婦が使っている取引所",
+   "note": "投資夫婦は、CoincheckつみたてでBTC・ETHを積み立てています。暗号資産は値動きが大きく、元本は保証されません。",
+   "banner": "<a href=\"https://www.tcs-asp.net/alink?AC=C98432&LC=COINC1&SQ=0&isq=215\"><img src=\"https://img.tcs-asp.net/imagesender?ac=C98432&lc=COINC1&isq=215&psq=0\" border=\"0\" alt=\"コインチェック\"></a>",
+   "text": "<a href=\"https://www.tcs-asp.net/alink?AC=C98432&LC=COINC1&SQ=0&isq=100\" title=\"\">コインチェック</a>",
+   "button": "の公式サイトを見る"
+  },
+  "matsui": {
+   "title": "証券口座を開くなら",
+   "note": "松井証券は、新NISAで投資信託やETFを買えるネット証券です。手数料などの条件は、公式サイトで確認してください。",
+   "banner": "<a href=\"https://px.a8.net/svt/ejp?a8mat=3TAN0I+3ENCXU+3XCC+67C4H\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=230603778206&wid=003&eno=01&mid=s00000018318001042000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www16.a8.net/0.gif?a8mat=3TAN0I+3ENCXU+3XCC+67C4H\" alt=\"\">",
+   "text": "<a href=\"https://px.a8.net/svt/ejp?a8mat=3TAN0I+3ENBEA+3XCC+5YRHE\" rel=\"nofollow\">松井証券</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=3TAN0I+3ENBEA+3XCC+5YRHE\" alt=\"\">",
+   "button": "の公式サイトを見る"
+  }
+ },
+ "placements": {
+  "chpy-triauto-cfd-investment-results": ["triauto"],
+  "core-satellite-how-much": ["triauto"],
+  "covered-call-etf-5-comparison": ["triauto"],
+  "crypto-btc-eth-beginner-investing": ["coincheck"],
+  "nisa-tsumitate-growth-frame-how-to-use": ["matsui"],
+  "tokutei-account-withholding-choice": ["matsui"],
+  "all-country-vs-sp500": ["matsui"],
+  "trust-fee-difference-20-years": ["matsui"]
+ }
+}
