@@ -27,7 +27,7 @@ CAT_DESC = {'nisa': 'つみたて枠・成長枠の使い方と出口', '投資�
 POPULAR = ['investment-results-assets', 'all-country-vs-sp500', 'nisa-tsumitate-growth-frame-how-to-use', 'stock-market-crash-sell-hold-dca',
            'covered-call-etf-5-comparison', 'fire-required-assets']
 CAT_ORDER = ['nisa', '投資信託・etf', 'dividend', 'fire', '投資の基礎知識', '節約・家計管理']
-FOOT = [('profile', '運営者プロフィール'), ('articles', '記事一覧'), ('サイトマップ', 'サイトマップ'), ('disclaimer', '免責事項'), ('editorial-policy', '編集方針'),
+FOOT = [('start-here', 'はじめての方へ'), ('glossary', '用語集'), ('profile', '運営者プロフィール'), ('articles', '記事一覧'), ('サイトマップ', 'サイトマップ'), ('disclaimer', '免責事項'), ('editorial-policy', '編集方針'),
         ('privacy-policy-2', 'プライバシーポリシー'), ('terms', '利用規約'), ('contact', 'お問い合わせ')]
 
 e = lambda s: html.escape(s or '', quote=True)
@@ -121,6 +121,7 @@ def header(site, active=None):
 
 
 FOOT_CATS = []
+HAVE_PAGES = set()
 
 XLOGO = '<svg class="xlogo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
 X_HANDLE = ''
@@ -164,7 +165,7 @@ def xshare(p, where):
 
 
 def footer():
-    links = ''.join(f'<a href="/{quote(s)}/">{e(n)}</a>' for s, n in FOOT)
+    links = ''.join(f'<a href="/{quote(s)}/">{e(n)}</a>' for s, n in FOOT if s not in ('start-here', 'glossary') or s in HAVE_PAGES)
     hubs = ''.join(f'<a href="/{quote(s)}/">{e(t)}</a>' for s, _, t, _ in HUBS)
     cl = ''.join(f'<a href="/category/{quote(s)}/">{e(n)}</a>' for s, n in FOOT_CATS)
     return f'''<footer class="site">
@@ -301,6 +302,7 @@ def build(now, include_all=False):
     VER = asset_ver()
     site, posts, pages = load()
     X_HANDLE = site.get('x_handle', '')
+    HAVE_PAGES.clear(); HAVE_PAGES.update(q['slug'] for q in pages if q.get('status') == 'publish')
     af = os.path.join(ROOT, 'content/affiliates.json')
     AFF.clear()
     if os.path.exists(af):
@@ -444,7 +446,7 @@ def build(now, include_all=False):
 <div><div class="badges"><span>実際の運用実績を公開</span><span>FP2級・AFP</span><span>投資歴11年</span></div>
 <h1>夫婦の資産形成を、<br><em>実際の数字</em>で確かめる。</h1>
 <p class="lead">新NISA・投資信託・カバードコール・FIRE。投資夫婦が自分の口座の数字と公的なデータをもとに、図とマンガでわかりやすく検証しています。</p>
-<a class="btn" href="/nisa-matome/">まとめから読む</a><a class="btn sub" href="/investment-results-assets/">資産公開を見る</a>
+{'<a class="btn" href="/start-here/">はじめての方へ</a>' if 'start-here' in HAVE_PAGES else '<a class="btn" href="/nisa-matome/">まとめから読む</a>'}<a class="btn sub" href="/investment-results-assets/">資産公開を見る</a>
 <ul class="stats"><li><b>{len(live)}</b>本の記事</li><li><b>毎日</b>更新・見直し</li><li><b>実額</b>で損益を公開</li></ul></div>
 <div class="hero-art"><img src="/wp-content/uploads/2026/12/top-hero-couple.webp" alt="ノートパソコンのグラフを見ながら話す投資夫婦" width="1200" height="900" fetchpriority="high"></div>
 </div></section>
