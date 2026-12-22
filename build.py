@@ -122,6 +122,28 @@ def header(site, active=None):
 
 FOOT_CATS = []
 
+XLOGO = '<svg class="xlogo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+X_HANDLE = ''
+
+
+def xfollow():
+    if not X_HANDLE:
+        return ''
+    return (f'<aside class="xfollow"><b><span aria-hidden="true">⭐</span> Xで更新をお知らせ</b>'
+            f'<p>新しい記事のお知らせ、運用の記録、お金の豆知識をポストしています。</p>'
+            f'<a class="xbtn" href="https://x.com/intent/follow?screen_name={X_HANDLE}" target="_blank" rel="noopener">{XLOGO}@{X_HANDLE} をフォロー</a></aside>')
+
+
+def xshare(p, where):
+    t = quote(p['title'], safe='')
+    u = quote(url(p['slug']), safe='')
+    via = f'&via={X_HANDLE}' if X_HANDLE else ''
+    href = f'https://x.com/intent/post?text={t}&url={u}{via}'
+    if where == 'top':
+        return f'<a class="xshare top" href="{href}" target="_blank" rel="noopener">{XLOGO}ポスト</a>'
+    return (f'<div class="xshare-end"><p>この記事が役に立ったら、Xでシェアしてもらえるとうれしいです。</p>'
+            f'<a class="xbtn" href="{href}" target="_blank" rel="noopener">{XLOGO}この記事をポストする</a></div>')
+
 
 def footer():
     links = ''.join(f'<a href="/{quote(s)}/">{e(n)}</a>' for s, n in FOOT)
@@ -130,7 +152,7 @@ def footer():
     return f'''<footer class="site">
   <div class="wrap fgrid">
     <div class="fabout"><a href="/" class="logo sm"><span class="mark" aria-hidden="true">¥</span><span class="ttl">{SITE}</span></a>
-    <p class="fdesc">投資歴11年・FP2級・AFPの投資夫婦が、実際の運用の数字と公的なデータで、資産形成をわかりやすく検証しています。記事は一般的な情報で、投資の判断はご自身でお願いします。</p></div>
+    <p class="fdesc">投資歴11年・FP2級・AFPの投資夫婦が、実際の運用の数字と公的なデータで、資産形成をわかりやすく検証しています。記事は一般的な情報で、投資の判断はご自身でお願いします。</p>{f'<p class="fx"><a href="https://x.com/{X_HANDLE}" target="_blank" rel="noopener">{XLOGO}X（@{X_HANDLE}）</a></p>' if X_HANDLE else ''}</div>
     <nav class="fcol" aria-label="カテゴリー"><b>カテゴリー</b>{cl}</nav>
     <nav class="fcol" aria-label="まとめ"><b>テーマ別のまとめ</b>{hubs}<a href="/articles/">記事一覧（検索）</a></nav>
     <nav class="fcol" aria-label="サイト情報"><b>サイトについて</b>{links}</nav>
@@ -257,9 +279,10 @@ def author_box():
 
 
 def build(now, include_all=False):
-    global VER, PREFIX
+    global VER, PREFIX, X_HANDLE
     VER = asset_ver()
     site, posts, pages = load()
+    X_HANDLE = site.get('x_handle', '')
     PREFIX = site.get('path_prefix', '').rstrip('/')
     cats = {c['slug']: c for c in site['categories']}
     FOOT_CATS[:] = [(s, cats[s]['name']) for s in CAT_ORDER if s in cats]
@@ -319,14 +342,16 @@ def build(now, include_all=False):
 <header class="ahead">{f'<a class="chip" href="/category/{quote(cat["slug"])}/">{e(cat["name"])}</a>' if cat else ''}
 <h1 class="entry-title">{e(p['title'])}</h1>
 <p class="dates"><span>公開日 <time datetime="{p['date'][:10]}">{ymd(p['date'])}</time></span>{upd}<span>読了目安 約{mins}分</span></p>
-<p class="byline"><img src="/wp-content/uploads/2026/11/couple-avatar-240.webp" alt="" width="28" height="28">投資夫婦（FP2級・AFP／投資歴11年）</p></header>
+<p class="byline"><img src="/wp-content/uploads/2026/11/couple-avatar-240.webp" alt="" width="28" height="28">投資夫婦（FP2級・AFP／投資歴11年）{xshare(p, 'top')}</p></header>
 {hero}
 {toc_html(toc)}
 <div class="entry-content">
 {pbody}
 </div>
+{xshare(p, 'end')}
 </article>
 {author_box()}
+{xfollow()}
 <nav class="pnav">{pn}</nav>
 <section class="related"><h2 class="sec">次に読みたい記事</h2><div class="pgrid">{''.join(card(q, cats) for q in rel)}</div></section>
 <aside class="hubcta"><b>テーマごとに、順番に読むなら</b><div>{''.join(f'<a href="/{quote(s)}/"><span class="badge">まとめ</span>{e(t)} ›</a>' for s, _, t, _ in HUBS)}</div></aside>
@@ -406,6 +431,7 @@ def build(now, include_all=False):
 <h2 class="sec">新着記事</h2><div class="pgrid">{''.join(card(p, cats) for p in live[:9])}</div>
 <p class="more"><a class="btn sub" href="/articles/">すべての記事を見る（{len(live)}本）</a></p>
 <section class="about-box"><b>このサイトについて</b><p>投資夫婦（FP2級・AFP、投資歴11年）が、新NISA・投資信託・ETFの実際の運用と家計を記録しています。記事は公的な資料と運用会社の公表データで確かめて書いています。詳しくは<a href="/profile/">運営者プロフィール</a>と<a href="/editorial-policy/">編集方針</a>をご覧ください。投資の判断はご自身でお願いします。</p></section>
+{xfollow()}
 </main>
 {footer()}'''
     write('index.html', head(site['home_title'], site['home_description'], BASE + '/', 'website', None, ld) + body)

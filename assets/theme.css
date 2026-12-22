@@ -32,3 +32,17 @@ body.page article.post{background:#fffdf8}
 footer.site{border-top:2px dashed var(--line2)}
 body.single-post article.post .entry-content h2.wp-block-heading,body.single-post article.post .entry-content h2.cc-post-h2{background:#fffdf8!important;border-left:0!important;border-bottom:3px solid #f6d36b!important;color:#1f2a44!important;-webkit-text-fill-color:#1f2a44!important;font-family:"Zen Maru Gothic",var(--font)!important;border-radius:0!important;padding:10px 4px!important}
 nav.toc{background:#fffaf0!important;border-color:var(--line)!important}
+
+/* Xのフォロー・ポストボタン（2026-12-22） */
+.xbtn{display:inline-flex;align-items:center;gap:8px;background:#111;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:15px;line-height:1.3;padding:12px 22px;border-radius:999px;font-family:"Zen Maru Gothic",sans-serif}
+.xbtn:hover{background:#333}
+.xbtn .xlogo{flex:none}
+.xfollow{background:var(--surface,#fffdf8);border:1px solid #e3dccb;border-radius:16px;padding:18px 20px;margin:28px 0;box-shadow:0 2px 6px rgba(31,42,68,.06)}
+.xfollow b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px;color:var(--ink,#1f2a44);margin-bottom:6px}
+.xfollow p{margin:0 0 14px;font-size:15px;line-height:1.8;color:#3a4459}
+.xshare-end{margin:32px 0 8px;padding:16px 18px;border:2px dashed #d9cfb8;border-radius:14px;text-align:center;background:#fffaf0}
+.xshare-end p{margin:0 0 10px;font-size:15px;color:#3a4459}
+article.post .ahead p.byline{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.xshare.top{margin-left:auto;display:inline-flex;align-items:center;gap:5px;background:#111;color:#fff!important;text-decoration:none!important;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.xshare.top .xlogo{width:13px;height:13px}
+footer.site .fx a{display:inline-flex;align-items:center;gap:6px;font-weight:700}
