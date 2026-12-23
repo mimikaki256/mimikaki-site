@@ -27,6 +27,10 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 API = 'https://api.x.com/2/tweets'
 MAX_PER_DAY = 3        # 1日の合計（記事のお知らせ・記事の紹介・つぶやき）
 MAX_CASUAL_PER_DAY = 1 # そのうち、つぶやきは1日1件まで
+# 投稿してよい時間（日本時間）。GitHub の定時実行は数時間遅れることがあるので、時間外は投稿しない。
+AWAKE = (7, 23)        # 7:00〜22:59 だけ投稿する（夜中・早朝は投稿しない）
+CASUAL_WINDOW = (12, 20)  # ふだんのつぶやき：12:00〜19:59
+QUEUE_WINDOW = (20, 23)   # 記事の紹介：20:00〜22:59
 
 
 def weight(text):
@@ -193,7 +197,18 @@ def posts():
         yield o
 
 
+def in_window(win):
+    return win[0] <= now().hour < win[1]
+
+
+def kind_today(state, kind):
+    today = now().strftime('%Y-%m-%d')
+    return sum(1 for h in state.get('history', []) if h.get('kind') == kind and h.get('at', '').startswith(today))
+
+
 def run_new(dry):
+    if not in_window(AWAKE):
+        print(f'outside posting hours ({now():%H:%M} JST), skip'); return
     state = load(STATE, {})
     done = set(state.get('announced', []))
     cutoff = now() - datetime.timedelta(days=2)
@@ -218,6 +233,8 @@ def run_new(dry):
 
 
 def run_queue(dry):
+    if not in_window(AWAKE):
+        print(f'outside posting hours ({now():%H:%M} JST), skip'); return
     state = load(STATE, {})
     q = load(QUEUE, [])
     if posted_today(state) >= MAX_PER_DAY:
@@ -248,6 +265,8 @@ def casual_today(state):
 
 def run_casual(dry):
     """ふだんのつぶやきを1件投稿する。not_before より前・not_after を過ぎたものは使わない。"""
+    if not in_window(AWAKE):
+        print(f'outside posting hours ({now():%H:%M} JST), skip'); return
     state = load(STATE, {})
     q = load(CASUAL, [])
     if posted_today(state) >= MAX_PER_DAY or casual_today(state) >= MAX_CASUAL_PER_DAY:
@@ -315,8 +334,21 @@ def run_check():
         raise SystemExit(1)
 
 
+def run_auto(dry):
+    """1時間ごとに呼ばれる。時間帯を見て、その日まだ出していないものを1件だけ投稿する。
+    GitHub の定時実行が遅れても、夜中には投稿せず、時間内の次の回に出す。"""
+    if not in_window(AWAKE):
+        print(f'outside posting hours ({now():%H:%M} JST), skip'); return
+    state = load(STATE, {})
+    if in_window(QUEUE_WINDOW) and kind_today(state, 'queue') == 0:
+        return run_queue(dry)
+    if in_window(CASUAL_WINDOW) and kind_today(state, 'casual') == 0:
+        return run_casual(dry)
+    return run_new(dry)
+
+
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'check'
     dry = '--dry' in sys.argv
-    {'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'casual': lambda: run_casual(dry), 'check': run_check, 'status': run_status,
+    {'auto': lambda: run_auto(dry), 'new': lambda: run_new(dry), 'queue': lambda: run_queue(dry), 'casual': lambda: run_casual(dry), 'check': run_check, 'status': run_status,
      'drafttest': lambda: draft('【テスト】下書きメールの届き方の確認です。これは投稿しなくて大丈夫です。', dry)}[mode]()
