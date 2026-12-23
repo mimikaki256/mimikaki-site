@@ -62,7 +62,8 @@
   "junior-nisa-balance-kodomo-nisa",
   "pension-deferral-nisa-bridge",
   "ideco-optimal-contribution-tax-deductions",
-  "oriental-land-shareholder-benefit-100-shares"
+  "oriental-land-shareholder-benefit-100-shares",
+  "chakin-life-insurance-deduction"
  ],
  "history": [
   {
@@ -141,6 +142,13 @@
    "key": "rakuten-sonkiri",
    "id": "2135643537387422008",
    "text": "楽天グループ株は、含み損が約4万円（−40％）。\n\n年内に99株だけ売って損出しし、1株を残して株主番号を続けるつもりでした。\n\nでも、売れるのは100株（1単元）単位だけ。1株残しの損出しはできませんでした。\n\n優待を続けたいなら、まず売買の単位を確かめるのが大事ですね。"
+  },
+  {
+   "at": "2026-12-24T07:38:29",
+   "kind": "new",
+   "key": "chakin-life-insurance-deduction",
+   "id": "2135867666858660212",
+   "text": "【新しい記事】\nChakinの「1年解約」は得？生命保険料控除の節税額と、投資に回すべきかを計算【2026・2027年】\n\nhttps://mimikaki.org/chakin-life-insurance-deduction/"
   }
  ]
 }
