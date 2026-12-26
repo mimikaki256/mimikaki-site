@@ -180,7 +180,7 @@ def footer():
 </footer>
 <script>
 document.querySelectorAll('.entry-content table').forEach(function(t){{var p=t.parentElement;if(p&&!p.classList.contains('wp-block-table')&&getComputedStyle(p).overflowX==='visible'){{var w=document.createElement('div');w.className='tscroll';p.insertBefore(w,t);w.appendChild(t);}}}});
-var rp=document.querySelector('.rprog i');if(rp){{var art=document.querySelector('article.post');var f=function(){{var r=art.getBoundingClientRect();var t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rp.style.transform='scaleX('+t+')';}};addEventListener('scroll',f,{{passive:true}});f();}}
+var sl=document.querySelectorAll('.stoc a');if(sl.length&&'IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(x){{if(x.isIntersecting){{sl.forEach(function(a){{a.classList.toggle('on',a.getAttribute('href')=='#'+x.target.id)}})}}}})}},{{rootMargin:'0px 0px -70% 0px'}});sl.forEach(function(a){{var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)}})}}var rp=document.querySelector('.rprog i');if(rp){{var art=document.querySelector('article.post');var f=function(){{var r=art.getBoundingClientRect();var t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));rp.style.transform='scaleX('+t+')';}};addEventListener('scroll',f,{{passive:true}});f();}}
 </script>
 </body>
 </html>
@@ -288,6 +288,18 @@ def write(path, s):
     open(full, 'w', encoding='utf-8').write(s)
 
 
+def side_html(toc=None):
+    """PCだけ右に出す欄（目次・運営者・まとめ）。スマホでは隠す（同じ内容が本文の下にある）。"""
+    t = ''
+    if toc and len(toc) >= 3:
+        t = '<div class="sbox stoc"><b>目次</b><ol>' + ''.join(f'<li><a href="#{h}">{e(x)}</a></li>' for h, x in toc) + '</ol></div>'
+    prof = ('<div class="sbox sprof"><img src="/wp-content/uploads/2026/11/couple-avatar-240.webp" alt="" width="64" height="64" loading="lazy">'
+            '<b>投資夫婦</b><p>投資歴11年・FP2級・AFP。投資信託の長期積立が中心の共働き夫婦。実際の運用の数字で発信しています。</p>'
+            '<a href="/profile/">プロフィール ›</a></div>')
+    hubs = '<div class="sbox shub"><b>テーマ別まとめ</b>' + ''.join(f'<a href="/{quote(sl)}/">{e(tt)} ›</a>' for sl, _, tt, _ in HUBS) + '</div>'
+    return f'<aside class="side" aria-label="サイドバー">{prof}{hubs}{t}</aside>'
+
+
 def author_box():
     return '''<aside class="author">
 <img src="/wp-content/uploads/2026/11/couple-avatar-240.webp" alt="投資夫婦" width="96" height="96" loading="lazy">
@@ -362,8 +374,9 @@ def build(now, include_all=False):
                       f'<a class="pn next" href="/{quote(newer["slug"])}/"><small>次の記事</small>{e(newer["title"])}</a>' if newer else '<span></span>'])
         body = f'''<body class="single-post">
 <div class="rprog" aria-hidden="true"><i></i></div>
-{header(site, cat['slug'] if cat else None)}<main class="wrap narrow">
+{header(site, cat['slug'] if cat else None)}<main class="wrap">
 <nav class="crumbs" aria-label="パンくず">{bc}</nav>
+<div class="layout"><div class="maincol">
 <article class="post">
 <header class="ahead">{f'<a class="chip" href="/category/{quote(cat["slug"])}/">{e(cat["name"])}</a>' if cat else ''}
 <h1 class="entry-title">{e(p['title'])}</h1>
@@ -381,6 +394,7 @@ def build(now, include_all=False):
 <nav class="pnav">{pn}</nav>
 <section class="related"><h2 class="sec">次に読みたい記事</h2><div class="pgrid">{''.join(card(q, cats) for q in rel)}</div></section>
 <aside class="hubcta"><b>テーマごとに、順番に読むなら</b><div>{''.join(f'<a href="/{quote(s)}/"><span class="badge">まとめ</span>{e(t)} ›</a>' for s, _, t, _ in HUBS)}</div></aside>
+</div>{side_html(toc)}</div>
 </main>
 {footer()}'''
         times = f'<meta property="article:published_time" content="{jdate(p["date"]).isoformat()}">\n<meta property="article:modified_time" content="{jdate(p["modified"]).isoformat()}">\n'
@@ -401,14 +415,16 @@ def build(now, include_all=False):
         if p['slug'] == 'profile':
             ld.append({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': canon, 'mainEntity': org})
         body = f'''<body class="page">
-{header(site, p['slug'])}<main class="wrap narrow">
+{header(site, p['slug'])}<main class="wrap">
 <nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a></nav>
+<div class="layout"><div class="maincol">
 <article class="post">
 <header class="ahead"><h1 class="entry-title">{e(p['title'])}</h1></header>
 <div class="entry-content">
 {content}
 </div>
 </article>
+</div>{side_html()}</div>
 </main>
 {footer()}'''
         if p.get('status') == 'draft':
@@ -472,7 +488,7 @@ def build(now, include_all=False):
 
     # 404
     write('404.html', head(f'ページが見つかりません – {SITE}', 'お探しのページは見つかりませんでした。', BASE + '/404.html', noindex=True) + f'''<body class="page">
-{header(site)}<main class="wrap narrow"><article class="post"><h1 class="entry-title">ページが見つかりません</h1>
+{header(site)}<main class="wrap"><article class="post"><h1 class="entry-title">ページが見つかりません</h1>
 <div class="entry-content"><p>お探しのページは、移動したか削除された可能性があります。</p><p><a class="btn" href="/">トップページへ</a></p></div></article>
 <section class="related"><h2 class="sec">新着記事</h2><div class="pgrid">{''.join(card(p, cats) for p in live[:6])}</div></section></main>
 {footer()}''')

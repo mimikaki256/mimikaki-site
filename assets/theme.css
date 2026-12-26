@@ -53,3 +53,24 @@ footer.site .fx a{display:inline-flex;align-items:center;gap:6px;font-weight:700
 .afbox .afban img{max-width:100%;height:auto}
 .afbox .aflink{text-align:center;font-weight:700}
 .afbox .aflink a{color:#0d6b58;text-decoration:underline}
+
+/* 2026-12-26 記事・固定ページの幅をトップページ（1080px）に合わせる。PCは本文＋右サイドバー、スマホは1列 */
+.layout{display:block}
+.side{display:none}
+@media(min-width:1024px){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start}
+  .maincol{min-width:0}
+  .side{display:flex;flex-direction:column;gap:16px;align-self:stretch}
+  .stoc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}
+  .sbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.7}
+  .sbox>b{display:block;font-size:15px;color:var(--brand-d);margin-bottom:6px}
+  .sprof{text-align:center}
+  .sprof img{display:block;margin:0 auto 6px;border-radius:50%}
+  .sprof p{margin:4px 0 6px;color:#4f6577;text-align:left}
+  .shub a{display:block;padding:6px 0;border-top:1px dashed var(--line);color:var(--ink);text-decoration:none}
+  .shub a:hover,.stoc a:hover,.sprof a:hover{color:var(--brand);text-decoration:underline}
+  .stoc ol{margin:0;padding-left:1.3em}
+  .stoc li{margin:5px 0}
+  .stoc a{color:var(--ink);text-decoration:none}
+  .stoc a.on{color:var(--brand);font-weight:700}
+}
