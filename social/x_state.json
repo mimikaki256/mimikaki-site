@@ -65,7 +65,8 @@
   "oriental-land-shareholder-benefit-100-shares",
   "chakin-life-insurance-deduction",
   "ifreeplus-nas225-nasdaq100-nikkei225",
-  "furusato-onestop-deadline"
+  "furusato-onestop-deadline",
+  "nas225-worth-it-backtest-nasdaq100-nikkei225-fangplus"
  ],
  "history": [
   {
@@ -179,6 +180,13 @@
    "key": "furusato-onestop-deadline",
    "id": "2136600562926002686",
    "text": "【新しい記事】\nふるさと納税のワンストップ特例、申請期限は1月10日｜間に合わないときと確定申告に切り替える場合【2026年分】\n\nhttps://mimikaki.org/furusato-onestop-deadline/"
+  },
+  {
+   "at": "2026-12-26T09:29:32",
+   "kind": "new",
+   "key": "nas225-worth-it-backtest-nasdaq100-nikkei225-fangplus",
+   "id": "2136620391200444490",
+   "text": "【新しい記事】\nナス225は投資する価値がある？NASDAQ100・日経225・FANG＋と過去10年・20年で比較【グラフ】\n\nhttps://mimikaki.org/nas225-worth-it-backtest-nasdaq100-nikkei225-fangplus/"
   }
  ]
 }
