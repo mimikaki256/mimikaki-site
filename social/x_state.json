@@ -67,7 +67,8 @@
   "ifreeplus-nas225-nasdaq100-nikkei225",
   "furusato-onestop-deadline",
   "nas225-worth-it-backtest-nasdaq100-nikkei225-fangplus",
-  "tax-reform-2027-nisa-investors"
+  "tax-reform-2027-nisa-investors",
+  "kakutei-shinkoku-investors-2027"
  ],
  "history": [
   {
@@ -216,6 +217,13 @@
    "key": "chakin-deduction",
    "id": "2137185437282426968",
    "text": "【金額で確認】積立保険Chakinの「1年解約」で減る税金\n\n・所得税率20％・23歳未満の子あり、月1万円：年14,800円\n・税率10％・子なし、月7,000円：年6,800円\n・定期保険などで枠を使っている人：ほとんど増えない\n\n詳しくはプロフィールのブログで👇\n#生命保険料控除"
+  },
+  {
+   "at": "2026-12-28T08:13:36",
+   "kind": "new",
+   "key": "kakutei-shinkoku-investors-2027",
+   "id": "2137326056776384826",
+   "text": "【新しい記事】\n投資をしている会社員の確定申告2027｜必要な人・得する人・いらない人を判定（2026年分）\n\nhttps://mimikaki.org/kakutei-shinkoku-investors-2027/"
   }
  ]
 }
