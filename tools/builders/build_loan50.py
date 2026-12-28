@@ -109,6 +109,6 @@ t='50年住宅ローンは損？4,000万円・30歳で35年と比較｜65歳の�
 d='50年住宅ローンは得か損か。4,000万円・30歳・金利1.5％で35年と比べると、毎月は約2.8万円軽いが利息は約544万円増え、65歳で約1,527万円残る。浮いたお金を使う・預金・積立で65歳の結果を比較、金利が上がったときの返済、元金が減らなくなる金利、使っていい人の条件まで。'
 now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%dT%H:%M:%S')
 o={'id':2090,'slug':'50-year-mortgage-vs-35-year','status':'draft','date':now,'modified':now,'title':t,'seo_title':t,'head_title':t,
-   'description':d,'categories':['節約・家計管理'],'featured':None,'body':b}
+   'description':d,'categories':['節約・家計管理'],'featured':{'src':'/wp-content/uploads/2026/12/50-year-mortgage-eyecatch.webp','card':'/wp-content/uploads/2026/12/50-year-mortgage-eyecatch-768x432.webp','w':1672,'h':941,'alt':'50年ローンは損？長い一本道の先の家を見つめる夫婦のイラスト'},'body':b}
 json.dump(o,open('content/posts/50-year-mortgage-vs-35-year.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 vis=re.sub('<[^>]+>','',b); print('visible',len(vis),'desc',len(d),'title',len(t)); print('h2',re.findall(r'cc-post-h2">(.*?)</h2>',b))

@@ -122,6 +122,7 @@ def header(site, active=None):
 
 FOOT_CATS = []
 HAVE_PAGES = set()
+LIVE = {}  # 公開中の記事 slug → 記事（リンクカード用）
 
 XLOGO = '<svg class="xlogo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
 X_HANDLE = ''
@@ -210,8 +211,10 @@ def dims(path):
     return IMG_DIM[f]
 
 
-def enhance(body):
+def enhance(body, self_slug=None):
     """本文の画像を軽く・遅延読み込みにし、H2に目次用のidをつける。(本文, 目次の項目) を返す。"""
+    if self_slug is not None:
+        body = link_cards(body, self_slug)
     def img(m):
         t = m.group(0)
         src = re.search(r'src="(?:https?://mimikaki\.org)?(/wp-content/uploads/[^"]+)"', t)
@@ -240,6 +243,75 @@ def enhance(body):
         return f'<h2 id="{hid}"{attrs}>{inner}</h2>'
     body = re.sub(r'<h2\b([^>]*)>(.*?)</h2>', h2, body, flags=re.S)
     return body, toc
+
+
+REF_H2 = re.compile(r'<h2\b[^>]*>\s*(参考情報|参考資料|出典|参考)')
+LINK_RE = re.compile(r'href="(?:https?://mimikaki\.org)?/([a-z0-9\-]+)/?(?:[#?][^"]*)?"')
+OLD_REL = re.compile(r'<div\b[^>]*>\s*<p\b[^>]*>\s*関連記事\s*</p>(?:(?!</?div\b).)*?href="(?:https?://mimikaki\.org)?/([a-z0-9\-]+)/?"(?:(?!</?div\b).)*?</div>', re.S)
+
+
+def lcard(slug):
+    """他の記事を案内するリンクカード（公開中の記事だけ。未公開なら空）"""
+    q = LIVE.get(slug)
+    if not q:
+        return ''
+    f = q.get('featured') or {}
+    img = f'<img src="{e(webp(f.get("card") or f.get("src")))}" alt="" width="768" height="432" loading="lazy" decoding="async">' if f else '<span class="lc-noimg"></span>'
+    d = q.get('description') or ''
+    d = d[:70] + ('…' if len(d) > 70 else '')
+    return (f'<a class="lcard" href="/{quote(slug)}/">{img}<span class="lc-b"><span class="lc-l">あわせて読みたい</span>'
+            f'<span class="lc-t">{e(q["title"])}</span><span class="lc-d">{e(d)}</span></span></a>')
+
+
+def top_blocks(body):
+    """本文を、いちばん外側のタグごとの区切りに分ける（開始位置, 終了位置）"""
+    out, depth, start = [], 0, None
+    void = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr'}
+    for m in re.finditer(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>|<!--.*?-->', body, re.S):
+        if m.group(0).startswith('<!--'):
+            continue
+        close, tag, selfc = m.group(1), m.group(2).lower(), m.group(3)
+        if tag in void or selfc:
+            if depth == 0:
+                out.append((m.start(), m.end()))
+            continue
+        if not close:
+            if depth == 0:
+                start = m.start()
+            depth += 1
+        else:
+            depth = max(0, depth - 1)
+            if depth == 0 and start is not None:
+                out.append((start, m.end())); start = None
+    return out
+
+
+def link_cards(body, self_slug):
+    """古い「関連記事」の箱をリンクカードにし、本文中で他の記事を案内している段落のあとにカードを足す"""
+    done = {self_slug}
+
+    def old(m):
+        sl = m.group(1)
+        if sl in done:
+            return ''
+        done.add(sl)
+        return lcard(sl)
+    body = OLD_REL.sub(old, body)
+    body = re.sub(r'<div class="lc-slot"><a href="https://mimikaki\.org/([a-z0-9\-]+)/">[^<]*</a></div>', old, body)
+    done |= set(re.findall(r'class="lcard" href="/([a-z0-9\-]+)/"', body))
+    out, last, in_ref = [], 0, False
+    for a, b in top_blocks(body):
+        blk = body[a:b]
+        if blk.startswith('<h2'):
+            in_ref = bool(REF_H2.match(blk))
+        add = ''
+        if not in_ref and 'class="lcard"' not in blk:
+            for sl in LINK_RE.findall(blk):
+                if sl in LIVE and sl not in done:
+                    done.add(sl); add += lcard(sl)
+        out.append(body[last:b] + add); last = b
+    out.append(body[last:])
+    return ''.join(out)
 
 
 def toc_html(toc):
@@ -326,6 +398,7 @@ def build(now, include_all=False):
     drafts = [p for p in posts if p.get('status') == 'draft']
     live = [p for p in posts if p.get('status') != 'draft' and (include_all or jdate(p['date']) <= now)]
     live.sort(key=lambda p: p['date'], reverse=True)
+    LIVE.clear(); LIVE.update((q['slug'], q) for q in live)
     # 予約中（公開日前）の記事も、下書きと同じく /preview/ で確認できるようにする
     drafts += [p for p in posts if p.get('status') != 'draft' and p not in live]
     if os.path.exists(OUT):
@@ -366,7 +439,7 @@ def build(now, include_all=False):
         newer = live[i - 1] if (not is_draft and i > 0) else None
         older = live[i + 1] if (not is_draft and i + 1 < len(live)) else None
         fi = p.get('featured')
-        pbody, toc = enhance(p['body'])
+        pbody, toc = enhance(p['body'], p['slug'])
         hero = f'<img class="eyecatch" src="{e(webp(fi["src"]))}" alt="{e(fi.get("alt") or p["title"])}" width="{fi["w"] or 1672}" height="{fi["h"] or 941}" fetchpriority="high">' if fi else ''
         mins = max(1, round(len(re.sub(r'<[^>]+>|\s', '', p['body'])) / 600))
         upd = f'<span>更新日 <time datetime="{p["modified"][:10]}">{ymd(p["modified"])}</time></span>' if p['modified'][:10] > p['date'][:10] else ''

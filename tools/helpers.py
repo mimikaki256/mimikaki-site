@@ -48,3 +48,7 @@ def CARD(slug,title,text):
     """まとめページ用のカード"""
     return (f'<a href="https://mimikaki.org/{slug}/" style="display:block;border:2px solid #3d8b6e;border-radius:12px;padding:14px 16px;margin:12px 0;text-decoration:none;color:inherit;background:#fff">'
             f'<div style="font-weight:700;font-size:16px;color:#0d6b58">{title}</div><div style="font-size:15px;color:#40564c;margin-top:4px">{text}</div></a>\n')
+def LC(slug):
+    """リンクカードを置く印。build.py が、公開中の記事ならアイキャッチ・タイトル・説明つきのカードにする（未公開なら出ない）。
+    本文の文中リンク（https://mimikaki.org/スラッグ/）も、build.py がその段落のあとに自動でカードを付ける。"""
+    return f'<div class="lc-slot"><a href="https://mimikaki.org/{slug}/">{slug}</a></div>\n'
