@@ -21,7 +21,7 @@
 1. ニュース確認（税制改正など最優先があれば、その記事）。
 2. 手動ビルドを実行。前日〜当日に公開された記事をスマホ幅で確認し、関係するまとめページ（content/pages/ の covered-call-matome・nisa-matome・fire-matome・tax-matome）にカードを足す。
 3. 新しい記事は**月曜だけ1本**、下書きで作る。投資夫婦の実体験・実データを軸に、検索される具体的な悩み1つに答える。公開はユーザーのOK後（OKが出たら、予約の空いている日の7:00）。
-4. 既存記事の改善を最大5本：(a) **本文の短縮を2本**（ops/RULES.md の「読みやすさ」。公開中でクリックの多い記事から。ops/STATUS.md の「短縮済み」に記録）、(b) 古い数字の更新（ops/STATUS.md の「鮮度：未対応」）、(c) Search Consoleの新しいデータがあるときだけタイトル・説明文の改善、(d) まとめページ・計算ツール集を育てる。
+4. 既存記事の改善を最大5本：(a) **本文の短縮を2本**（ops/RULES.md の「読みやすさ」。見本は mutual-fund-regular-withdrawal（2026-12-28 ユーザーOK）：会話は全部残す・比べる文章は図（COMPARE等）に・2〜3割減。新しい本文をHTMLファイルに書き、`python3 tools/check_shorten.py <slug> <file>` でOKを確かめてから `--write`。公開中で長い記事から。旗艦記事560・566・462・510は提案してOKを待つ。ops/STATUS.md の「短縮済み」に記録）、(b) 古い数字の更新（ops/STATUS.md の「鮮度：未対応」）、(c) Search Consoleの新しいデータがあるときだけタイトル・説明文の改善、(d) まとめページ・計算ツール集を育てる。
 5. Xの予約：social/x_queue.json（記事紹介）、social/x_casual.json（つぶやき）の未投稿がそれぞれ5件未満のときだけ補充。`python3 scripts/x_post.py check`。
 6. ビルド → 390px確認 → コミット → push → デプロイ確認 → 公開ページ確認。
 7. 毎月1日：Search Consoleの書き出しをお願いし、目標との差を表で報告。
