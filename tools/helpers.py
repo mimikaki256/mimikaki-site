@@ -52,3 +52,13 @@ def LC(slug):
     """リンクカードを置く印。build.py が、公開中の記事ならアイキャッチ・タイトル・説明つきのカードにする（未公開なら出ない）。
     本文の文中リンク（https://mimikaki.org/スラッグ/）も、build.py がその段落のあとに自動でカードを付ける。"""
     return f'<div class="lc-slot"><a href="https://mimikaki.org/{slug}/">{slug}</a></div>\n'
+def COMPARE(title, items):
+    """言葉で比べる図。items: [(名前, 特徴, 向く人・結果)]。スマホでは縦に1列、広い画面では横に並ぶ。"""
+    cols = ['#0d6b58', '#c25b3a', '#2f5d8a', '#8a6a12']
+    out = ''.join(
+        f'<div style="background:#fff;border:2px solid {cols[i % 4]};border-radius:12px;padding:12px 14px">'
+        f'<div style="font-size:17px;font-weight:800;color:{cols[i % 4]}">{a}</div>'
+        f'<div style="font-size:16px;font-weight:700;color:#1f2b26;margin-top:4px;line-height:1.6">{b}</div>'
+        f'<div style="font-size:15px;color:#40564c;margin-top:2px;line-height:1.6">→ {c}</div></div>'
+        for i, (a, b, c) in enumerate(items))
+    return _card(title, f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">{out}</div>')

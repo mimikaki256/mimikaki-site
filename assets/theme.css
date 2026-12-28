@@ -83,3 +83,10 @@ footer.site .fx a{display:inline-flex;align-items:center;gap:6px;font-weight:700
 .lc-t{font-size:16px;font-weight:700;color:#0d6b58;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lc-d{font-size:15px;color:#555;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:600px){.lcard{align-items:flex-start}.lcard img,.lcard .lc-noimg{width:96px;height:54px}.lc-d{-webkit-line-clamp:1}}
+/* 読みやすさ：文字の上下の間隔を広げる（2026-12-28 ユーザー指摘「文字が詰まって見える」） */
+.entry-content{line-height:2.05}
+.entry-content p{margin:0 0 1.9em}
+.entry-content li{margin-bottom:.45em}
+.entry-content h2{margin-top:2.6em!important}
+.entry-content > div[style],.entry-content > figure{margin-top:22px!important;margin-bottom:28px!important}
+@media(max-width:600px){.entry-content{line-height:2.05;letter-spacing:.03em}.entry-content p{margin:0 0 1.8em}}
