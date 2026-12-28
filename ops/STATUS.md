@@ -26,3 +26,4 @@
 
 ## 短縮済み（本文）
 - mutual-fund-regular-withdrawal（12/28・見本）
+- 12/28：point-investment-vpaypay-muf、stock-bond-balance-funds、dividend-30000-per-month、covered-call-etf-guide、dividend-100man-semi-retirement、crypto-btc-eth-beginner-investing、tsumitate-investment-contribution-power、covered-call-etf-vs-mutual-fund（各20〜22％減・会話は全部残す・tableは図に）
