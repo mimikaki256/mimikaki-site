@@ -68,7 +68,8 @@
   "furusato-onestop-deadline",
   "nas225-worth-it-backtest-nasdaq100-nikkei225-fangplus",
   "tax-reform-2027-nisa-investors",
-  "kakutei-shinkoku-investors-2027"
+  "kakutei-shinkoku-investors-2027",
+  "gold-allocation-how-much-percent"
  ],
  "history": [
   {
@@ -238,6 +239,13 @@
    "key": "nas225-2x",
    "id": "2137524125979832566",
    "text": "【金額で確認】ナス225（NASDAQ100＋日経225）\n\n・中身：半分ずつではなく100％ずつ\n・1万円で：2万円分の値動き\n・NISA：対象外\n・信託報酬：年0.5115％\n・最大の下げ（実際の値動きで試算）：−45.4％（日経225は−25.5％）\n\n詳しくはプロフィールのブログで👇"
+  },
+  {
+   "at": "2026-12-29T07:55:53",
+   "kind": "new",
+   "key": "gold-allocation-how-much-percent",
+   "id": "2137683985492824413",
+   "text": "【新しい記事】\n金（ゴールド）価格が下落、今は積立の買いどき？2027年の見通しと資産の何％持つか｜1,000万円で計算\n\nhttps://mimikaki.org/gold-allocation-how-much-percent/"
   }
  ]
 }
