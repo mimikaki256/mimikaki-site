@@ -7,7 +7,6 @@
 
 ## 予約・スケジュール
 - 毎朝 9:27：毎朝の記事作業
-- 12/29 7:00：gold-allocation-how-much-percent 公開 → まとめにカード、goldplus-investment-funds から関連リンク。
 - 12/30 18:00：investment-review-2026（1/3 7:00予約）の準備。
 - 1/1：月次報告。1/3：investment-review-2026 の公開確認。
 - 1月上旬：12/28にタイトルを変えた covered-call-etf-5-comparison・reit-basics・mutual-fund-regular-withdrawal のクリック率を比べる。
@@ -20,10 +19,13 @@
 - 50-year-mortgage-vs-35-year：ユーザーOK→2026-12-30 07:00予約（医療費控除の記事と同じ日）。X紹介も予約リストに。公開後、住宅ローン関連の記事からリンク。
 
 ## 作業メモ
+- 2026-12-29：金の記事を新NISAまとめ（STEP2）とゴールドプラスの記事からリンク。build.py の top_blocks が計算ツールのJS（「i<BIZ」など）をタグと読み、そこから後ろの段落にリンクカードが付かなかったのを修正。
+- 次の短縮候補（長い順・旗艦除く）：rakuten-shareholder-benefit-2026-30th、tokutei-account-withholding-choice、kakeibo-20years-easy-budget-management、ideco-optimal-contribution-tax-deductions、high-dividend-vs-index-withdrawal、trust-fee-difference-20-years。
 - 長い記事の要約（毎朝の(a)）はほぼ出尽くした。
 - 2026-12-28：作業環境が入れ替わり、以前の引き継ぎと道具が消えた → ops/ と tools/ をリポジトリに作り直した。
 - 2026-12-28：133記事の「この記事の結論」を3つ・120字以内に短縮（バックアップは作業環境の /home/user/work/backup_concl1228/）。本文の短縮は毎朝2本ずつ。
 
 ## 短縮済み（本文）
+- 12/29：capital-loss-offset-year-end（締切後の内容に更新・21%減）、nisa-fill-early-taxable-account-switch（12%減。架空の例2人・FAQを図に）
 - mutual-fund-regular-withdrawal（12/28・見本）
 - 12/28：point-investment-vpaypay-muf、stock-bond-balance-funds、dividend-30000-per-month、covered-call-etf-guide、dividend-100man-semi-retirement、crypto-btc-eth-beginner-investing、tsumitate-investment-contribution-power、covered-call-etf-vs-mutual-fund（各20〜22％減・会話は全部残す・tableは図に）

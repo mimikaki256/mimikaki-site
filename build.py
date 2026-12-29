@@ -267,10 +267,15 @@ def top_blocks(body):
     """本文を、いちばん外側のタグごとの区切りに分ける（開始位置, 終了位置）"""
     out, depth, start = [], 0, None
     void = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr'}
-    for m in re.finditer(r'<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>|<!--.*?-->', body, re.S):
+    for m in re.finditer(r'<(script|style)\b.*?</\1>|<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>|<!--.*?-->', body, re.S | re.I):
         if m.group(0).startswith('<!--'):
             continue
-        close, tag, selfc = m.group(1), m.group(2).lower(), m.group(3)
+        if m.group(1):  # script・style は中身ごと1つのかたまり（JSの「i<BIZ」などをタグと読まない）
+            if depth == 0:
+                out.append((m.start(), m.end()))
+            continue
+        m_close, m_tag, m_self = m.group(2), m.group(3), m.group(4)
+        close, tag, selfc = m_close, m_tag.lower(), m_self
         if tag in void or selfc:
             if depth == 0:
                 out.append((m.start(), m.end()))
