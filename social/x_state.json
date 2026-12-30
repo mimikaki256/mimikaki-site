@@ -69,7 +69,8 @@
   "nas225-worth-it-backtest-nasdaq100-nikkei225-fangplus",
   "tax-reform-2027-nisa-investors",
   "kakutei-shinkoku-investors-2027",
-  "gold-allocation-how-much-percent"
+  "gold-allocation-how-much-percent",
+  "50-year-mortgage-vs-35-year"
  ],
  "history": [
   {
@@ -260,6 +261,13 @@
    "key": "onestop-kakutei",
    "id": "2137910152720175218",
    "text": "妻「確定申告でまとめるなら、1月10日は気にしなくていいんだね」\n夫「うん。そのかわり証明書をなくさず、3月15日までに出そう」\n\n確定申告をすると、ワンストップ特例は無効。\n申請分も書かないと、5万円の寄附で48,000円分の控除が消えます。\n\n詳しくはプロフィールのブログで👇\n#ふるさと納税"
+  },
+  {
+   "at": "2026-12-30T09:29:15",
+   "kind": "new",
+   "key": "50-year-mortgage-vs-35-year",
+   "id": "2138069872194342960",
+   "text": "【新しい記事】\n50年住宅ローンは損？4,000万円・30歳で35年と比較｜65歳の残高と金利上昇、浮いた月2.8万円の行き先\n\nhttps://mimikaki.org/50-year-mortgage-vs-35-year/"
   }
  ]
 }
