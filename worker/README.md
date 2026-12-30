@@ -34,6 +34,7 @@ Claude API
 やめるときは `guide_api_url` を消して push します（ページと入口が消えます）。
 
 いまの本番：`https://mimikaki-guide.sunpo-lab.workers.dev`（2026-12-30 公開）。main に push すると Cloudflare が自動で作り直します。
+main 以外のブランチ（プルリクエスト）では作りません。Worker の Settings → Builds → Previews Base の「Builds for Preview branches」をオフにしています（2026-12-30。オンにすると `npx wrangler preview` が動き、`wrangler.jsonc` に `previews` の項目が無いので失敗します）。
 APIキーには有効期限があります。切れる前に新しいキーを作り、シークレットを入れ替えてください。
 
 ## 設定（wrangler.jsonc の vars）
