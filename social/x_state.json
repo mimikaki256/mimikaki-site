@@ -71,7 +71,8 @@
   "kakutei-shinkoku-investors-2027",
   "gold-allocation-how-much-percent",
   "50-year-mortgage-vs-35-year",
-  "medical-expense-deduction-self-medication"
+  "medical-expense-deduction-self-medication",
+  "housing-loan-credit-first-year"
  ],
  "history": [
   {
@@ -283,6 +284,13 @@
    "key": "cal-onestop",
    "id": "2138211004236300299",
    "text": "【ふるさと納税のワンストップ特例】\n\n2026年分の申請期限は、2027年1月10日（日）。\n\n期限前の最後の平日は1月8日（金）。土日は普通郵便が配達されないので、郵送なら早めに。\n\n郵送とオンラインで締切が違う自治体もあります。"
+  },
+  {
+   "at": "2026-12-31T08:58:08",
+   "kind": "new",
+   "key": "housing-loan-credit-first-year",
+   "id": "2138424428069368148",
+   "text": "【新しい記事】\n住宅ローン控除の1年目は確定申告が必要｜ペアローンの注意点と、2年目から年末調整にする手順【2026年分】\n\nhttps://mimikaki.org/housing-loan-credit-first-year/"
   }
  ]
 }
