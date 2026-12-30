@@ -30,7 +30,7 @@ const up = http.createServer((req, res) => {
     if (q.includes("壊れる")) { res.statusCode = 400; return res.end(JSON.stringify({ type: "error", error: { type: "invalid_request_error", message: "x" } })); }
     if (q.includes("断る")) return res.end(JSON.stringify(msg(null, "refusal")));
     if (q.includes("天気")) return res.end(JSON.stringify(msg(JSON.stringify({ answer: "案内できる記事がありません。", articles: ["A1"], tools: [], in_scope: false }))));
-    res.end(JSON.stringify(msg(JSON.stringify({ answer: "暴落の考え方はA2やA1で、金額はT1で確認できます（A2、A1）。NISA2024やS&P500の話もあります。", articles: ["A2", "A2", "A99", "x", "A1"], tools: ["T1", "T7"], in_scope: true }))));
+    res.end(JSON.stringify(msg(JSON.stringify({ answer: "暴落の考え方はA2やA1で、金額はT1で確認できます（A2、A1）。NISA2024やS&P500の話もあります。下の記事のA2では例を、下の計算ツールのT1では金額を扱います。", articles: ["A2", "A2", "A99", "x", "A1"], tools: ["T1", "T7"], in_scope: true }))));
   });
 }).listen(UP);
 
@@ -63,7 +63,7 @@ try {
   assert.deepEqual(j.articles.map((a) => a.u), [catalog.articles[1].u, catalog.articles[0].u], "存在しない番号と重複は除く");
   assert.deepEqual(j.tools.map((a) => a.u), [catalog.tools[0].u]);
   assert.equal(j.in_scope, true);
-  assert.equal(j.answer, "暴落の考え方は下の記事で、金額は下の計算ツールで確認できます。NISA2024やS&P500の話もあります。", "答えの中の記事番号は言葉に置きかえる");
+  assert.equal(j.answer, "暴落の考え方は下の記事で、金額は下の計算ツールで確認できます。NISA2024やS&P500の話もあります。下の記事では例を、下の計算ツールでは金額を扱います。", "答えの中の記事番号は言葉に置きかえる");
   const s = seen[0];
   assert.match(s.auth, /test-key$/, "キーは中継からだけ送る"); assert.match(s.beta, /server-side-fallback-2026-07-01/);
   assert.equal(s.b.model, "claude-haiku-5-5"); assert.equal(s.b.fallbacks, "default");

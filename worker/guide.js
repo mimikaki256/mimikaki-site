@@ -18,7 +18,11 @@ const RULES = `あなたは投資ブログ「投資夫婦の資産形成術」�
 - answer: 読者への回答
 - articles: 関連が強い順に、記事番号（A1 など）を最大4件。なければ空
 - tools: 計算ツール番号（T1 など）を最大2件。なければ空
-- in_scope: 案内できたら true、できなければ false`;
+- in_scope: 案内できたら true、できなければ false
+
+answer の書き方の例（番号は書かず、「下の記事」「下の計算ツール」と書く）
+- よい例：「暴落のときに売るかどうかの考え方は、下の記事で過去の下落と回復の例とあわせて解説しています。いくら減るかは、下の計算ツールで試せます。」
+- わるい例：「A12で解説しています。T3も使えます。」「下の記事のA12では…」`;
 
 const SCHEMA = {
   type: "object",
@@ -67,9 +71,11 @@ function pick(list, refs, prefix, max) {
 const REF = /(?<![A-Za-z0-9])[AT]\d{1,3}(?![0-9A-Za-z])/;
 function cleanAnswer(text) {
   const one = REF.source;
+  const seq = `${one}(?:\\s*(?:や|と|、|,|・|および)\\s*${one})*`;
   return text
     .replace(new RegExp(`\\s*[（(]\\s*${one}(?:\\s*[、,・]\\s*${one})*\\s*[）)]`, "g"), "")
-    .replace(new RegExp(`${one}(?:\\s*(?:や|と|、|,|・|および)\\s*${one})*`, "g"), (m) => (/A\d/.test(m) ? "下の記事" : "下の計算ツール"))
+    // 「下の記事のA12」「記事A12」のように名詞が前にあれば、まとめて置きかえる
+    .replace(new RegExp(`(?:(?:下の)?(?:記事|計算ツール|ツール|ページ)の?\\s*)?(${seq})`, "g"), (_, ids) => (/A\d/.test(ids) ? "下の記事" : "下の計算ツール"))
     .trim();
 }
 
