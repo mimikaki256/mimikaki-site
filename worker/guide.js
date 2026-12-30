@@ -93,7 +93,7 @@ async function askClaude(env, catalog, q) {
     timeout: 40_000, // ミリ秒
   });
   const res = await client.beta.messages.parse({
-    model: env.MODEL || "claude-opus-5-6",
+    model: env.MODEL || "claude-haiku-5-5",
     max_tokens: 4000,
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default", // 安全上の理由で断られたときだけ、既定の別モデルで答え直す

@@ -65,7 +65,7 @@ try {
   assert.equal(j.in_scope, true);
   const s = seen[0];
   assert.match(s.auth, /test-key$/, "キーは中継からだけ送る"); assert.match(s.beta, /server-side-fallback-2026-07-01/);
-  assert.equal(s.b.model, "claude-opus-5-6"); assert.equal(s.b.fallbacks, "default");
+  assert.equal(s.b.model, "claude-haiku-5-5"); assert.equal(s.b.fallbacks, "default");
   assert.equal(s.b.output_config.effort, "low"); assert.equal(s.b.output_config.format.type, "json_schema");
   assert.deepEqual(s.b.system[0].cache_control, { type: "ephemeral" });
   assert.ok(s.b.system[0].text.includes("A2｜NISA・資産形成｜暴落したら売るべき？"), "記事一覧が指示に入る");
