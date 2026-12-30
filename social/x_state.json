@@ -70,7 +70,8 @@
   "tax-reform-2027-nisa-investors",
   "kakutei-shinkoku-investors-2027",
   "gold-allocation-how-much-percent",
-  "50-year-mortgage-vs-35-year"
+  "50-year-mortgage-vs-35-year",
+  "medical-expense-deduction-self-medication"
  ],
  "history": [
   {
@@ -268,6 +269,13 @@
    "key": "50-year-mortgage-vs-35-year",
    "id": "2138069872194342960",
    "text": "【新しい記事】\n50年住宅ローンは損？4,000万円・30歳で35年と比較｜65歳の残高と金利上昇、浮いた月2.8万円の行き先\n\nhttps://mimikaki.org/50-year-mortgage-vs-35-year/"
+  },
+  {
+   "at": "2026-12-30T09:32:02",
+   "kind": "new",
+   "key": "medical-expense-deduction-self-medication",
+   "id": "2138070572521148812",
+   "text": "【新しい記事】\n医療費控除とセルフメディケーション、わが家はどっちが得？共働きはだれが申告？5つの例と計算ツール【2026年分の確定申告】\n\nhttps://mimikaki.org/medical-expense-deduction-self-medication/"
   }
  ]
 }
