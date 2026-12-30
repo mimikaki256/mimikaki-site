@@ -8,7 +8,7 @@
     "ALLOWED_ORIGINS": "https://mimikaki.org",
     "CATALOG_URL": "https://mimikaki.org/guide/catalog.json",
     "MODEL": "claude-haiku-5-5",
-    "EFFORT": "low",
+    "EFFORT": "medium",
     "PER_IP_DAILY": "10",
     "DAILY_CAP": "100"
   },

@@ -36,7 +36,7 @@ Claude API
 | 名前 | いまの値 | 意味 |
 |---|---|---|
 | `MODEL` | `claude-haiku-5-5` | 使うモデル。答え方がルールを守れないときは `claude-sonnet-5-6` や `claude-opus-5-6` に上げる（費用は下の表） |
-| `EFFORT` | `low` | 考える深さ。記事を選ぶだけなので低くしている |
+| `EFFORT` | `medium` | 考える深さ。`low` だと答えの文が不自然になることがあったので中にしている |
 | `PER_IP_DAILY` | `10` | 同じ接続元が1日に使える回数 |
 | `DAILY_CAP` | `100` | 全体で1日に使える回数。超えたら翌日まで言葉の一致だけになる |
 | `ALLOWED_ORIGINS` | `https://mimikaki.org` | 呼び出しを受け付けるサイト |
