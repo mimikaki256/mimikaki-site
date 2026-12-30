@@ -387,10 +387,13 @@ def author_box():
 
 
 def build(now, include_all=False):
-    global VER, PREFIX, X_HANDLE
+    global VER, PREFIX, X_HANDLE, GUIDE_ON
     VER = asset_ver()
     site, posts, pages = load()
     X_HANDLE = site.get('x_handle', '')
+    if os.environ.get('GUIDE_API_URL'):  # 手元で試すとき用（worker/README.md）
+        site['guide_api_url'] = os.environ['GUIDE_API_URL']
+    GUIDE_ON = bool(site.get('guide_api_url'))
     HAVE_PAGES.clear(); HAVE_PAGES.update(q['slug'] for q in pages if q.get('status') == 'publish')
     af = os.path.join(ROOT, 'content/affiliates.json')
     AFF.clear()
@@ -487,6 +490,8 @@ def build(now, include_all=False):
             content = sitemap_html(live, site, cats)
         if p['slug'] == 'contact':
             content = contact_html(site)
+        if p['slug'] == 'privacy-policy-2' and GUIDE_ON:
+            content += GUIDE_PRIVACY
         content, _ = enhance(content)
         crumbs = [('ホーム', BASE + '/'), (p['title'], canon)]
         ld = [crumbs_ld(crumbs)]
@@ -545,7 +550,7 @@ def build(now, include_all=False):
 <div class="hero-art"><img src="/wp-content/uploads/2026/12/top-hero-couple.webp" alt="ノートパソコンのグラフを見ながら話す投資夫婦" width="1200" height="900" fetchpriority="high"></div>
 </div></section>
 <main class="wrap">
-<h2 class="sec">何をお探しですか？</h2><div class="cats">{catcards}</div>
+<h2 class="sec">何をお探しですか？</h2><div class="cats">{catcards}</div>{'<p><a class="btn sub" href="/guide/">文章で質問して探す（記事案内）</a></p>' if GUIDE_ON else ''}
 <h2 class="sec">テーマ別のまとめ</h2><div class="hubs">{hubcards}</div>
 <h2 class="sec">まず読んでほしい記事</h2><div class="pgrid pop">{''.join(card(p, cats) for p in [q for s in POPULAR for q in live if q['slug'] == s])}</div>
 <h2 class="sec">新着記事</h2><div class="pgrid">{''.join(card(p, cats) for p in live[:9])}</div>
@@ -559,6 +564,12 @@ def build(now, include_all=False):
     # 記事一覧（検索・カテゴリーで絞り込み）
     write('articles/index.html', head(f'記事一覧｜キーワードとカテゴリーで探す – {SITE}', f'{SITE}の全{len(live)}記事を、キーワード検索とカテゴリーで絞り込んで探せます。新NISA・投資信託・カバードコール・配当・FIRE・家計の記事を、アイキャッチつきで一覧にしています。',
                                   BASE + '/articles/', 'website', None, [crumbs_ld([('ホーム', BASE + '/'), ('記事一覧', BASE + '/articles/')])]) + articles_html(site, live, cats))
+    # 記事案内（一覧はいつも作る。ページは中継のURLが設定されているときだけ）
+    gcat = guide_catalog(live, pages, cats)
+    write('guide/catalog.json', json.dumps(gcat, ensure_ascii=False, separators=(',', ':')))
+    if GUIDE_ON:
+        write('guide/index.html', head(f'記事案内｜質問して記事を探す – {SITE}', f'知りたいことを文章で入力すると、{SITE}の記事と計算ツールから、答えの手がかりになるページを案内します。',
+                                       BASE + '/guide/', 'website', None, [crumbs_ld([('ホーム', BASE + '/'), ('記事案内', BASE + '/guide/')])], extra=GUIDE_CSS) + guide_html(site, len(live), len(gcat['tools'])))
     # RSS
     items = ''.join(f'<item><title>{e(p["title"])}</title><link>{url(p["slug"])}</link><guid isPermaLink="true">{url(p["slug"])}</guid>'
                     f'<pubDate>{jdate(p["date"]).strftime("%a, %d %b %Y %H:%M:%S +0900")}</pubDate><description>{e(p["description"])}</description></item>\n' for p in live[:20])
@@ -586,6 +597,8 @@ def build(now, include_all=False):
     urls += [(url(p['slug']), p['modified']) for p in live]
     urls += [(url(p['slug']), p['modified']) for p in pages if p.get('status') != 'draft']
     urls += [(BASE + '/articles/', live[0]['modified'] if live else None)]
+    if GUIDE_ON:
+        urls += [(BASE + '/guide/', live[0]['modified'] if live else None)]
     urls += [(caturl(c['slug']), max([p['modified'] for p in live if c['slug'] in p['categories']] or [None])) for c in site['categories']]
     pimg = {url(p['slug']): BASE + webp(p['featured']['src']) for p in live if p.get('featured')}
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(
@@ -621,7 +634,7 @@ def articles_html(site, live, cats):
   <input type="search" id="q" placeholder="キーワードで探す（例：NISA 暴落、配当、iDeCo）" autocomplete="off" aria-label="キーワードで探す"></label>
   <div class="fchips" role="group" aria-label="カテゴリーで絞り込む">{chips}</div>
   <div class="fbar"><span id="count" aria-live="polite"></span><select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="old">古い順</option></select></div>
-  <div class="qlinks"><span>まとめから読む：</span>{hubs}</div>
+  <div class="qlinks"><span>まとめから読む：</span>{hubs}</div>{'<div class="qlinks"><span>言葉が思いつかないときは：</span><a class="qlink" href="/guide/">文章で質問して探す（記事案内） ›</a></div>' if GUIDE_ON else ''}
 </section>
 <div class="pgrid" id="list">{''.join(cards)}</div>
 <p class="empty" id="empty" hidden>見つかりませんでした。言葉を短くするか、別の言葉で探してみてください。</p>
@@ -655,6 +668,161 @@ def articles_html(site, live, cats):
 }})();
 </script>
 {footer()}'''
+
+
+# ---- 記事案内（質問すると、記事と計算ツールを案内するページ）----
+# content/site.json に "guide_api_url"（worker/ の中継のURL）があるときだけ、ページと入口を出す。
+# 記事の一覧（guide/catalog.json）は中継が読むので、いつも作る。
+GUIDE_ON = False
+GUIDE_CHIPS = ['iDeCoとNISAはどっちを先にやる？', '暴落したら売ったほうがいい？', 'オルカンとS&P500の違いは？', 'FIREにはいくら必要？', '分配金だけで生活できる？', '住宅ローンは繰上げ返済すべき？']
+GUIDE_PRIVACY = """<h2>記事案内（AIによる自動回答）について</h2>
+<p>当サイトの「記事案内」では、入力された質問に答えるため、質問の文章を米国Anthropic社のAI（Claude）に送信します。送信は、当サイトが利用するCloudflare社のサーバーを経由します。</p>
+<p>当サイトは質問の文章を保存しません。使いすぎを防ぐため、接続元のIPアドレスを復元できない形に変換した値と、その日の利用回数を、最長2日間保存します。同じ質問への回答は、最長1時間、再利用のために一時的に保存します。</p>
+<p>Anthropic社に送信された内容は、同社の規約にもとづいて一定期間保存されることがあります。氏名・口座番号などの個人情報は入力しないでください。</p>
+<p>回答はAIが自動で作成したもので、内容の正確さを保証するものではありません。個別の投資助言や税務相談ではありません。</p>"""
+GUIDE_CSS = """<style>
+.gask{display:flex;flex-direction:column;gap:12px}
+.gask label{font-weight:700;font-size:15px;color:var(--ink2)}
+.grow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.grow textarea{flex:1 1 240px;min-width:0;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:#fff;border:1.5px solid var(--brand-100);border-radius:12px;padding:10px 12px;min-height:58px;resize:vertical}
+.grow textarea:focus{border-color:var(--brand);outline:none}
+.grow button{flex:0 0 auto;margin:0;border:0;cursor:pointer;font:inherit;font-weight:700;min-height:58px;border-radius:12px}
+.grow button[disabled]{opacity:.55;cursor:default}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchips button{font:inherit;font-size:15px;line-height:1.5;cursor:pointer;text-align:left;background:var(--brand-50);border:1px solid var(--brand-100);color:var(--brand-d);border-radius:999px;padding:5px 14px}
+.gchips button:hover{background:var(--brand-100)}
+.gnote{margin:0;font-size:15px;color:var(--ink2)}
+#gans{margin:20px 0}
+.gbox{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.gq{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gq span{font-size:15px;font-weight:700;background:var(--brand);color:#fff;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.gq strong{font-size:18px;line-height:1.5;overflow-wrap:anywhere}
+.gtext{margin:0;font-size:17px;line-height:1.9;overflow-wrap:anywhere}
+.gtext.wait{color:var(--muted)}
+.gwarn{margin:0;font-size:15px;background:var(--brand-50);border:1px solid var(--brand-100);border-radius:10px;padding:8px 12px}
+.gbox h2{font-size:16px;margin:0 0 8px;color:var(--ink2)}
+.gcards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:#fff}
+.gcard:hover{border-color:var(--brand)}
+.gcard.tool{background:var(--brand-50);border-color:var(--brand-100)}
+.gcard .m{display:flex;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.gcard .m b{color:var(--brand)}
+.gcard .t{display:block;font-weight:700;font-size:17px;line-height:1.55;color:var(--brand-d);overflow-wrap:anywhere}
+.gcard .d{display:block;font-size:15px;line-height:1.7;color:var(--ink2);overflow-wrap:anywhere}
+.gdisc{margin:0;font-size:15px;color:var(--muted);border-top:1px dashed var(--line2);padding-top:12px}
+.gabout{font-size:15px;color:var(--ink2);margin:24px 0}
+.gabout h2{font-size:18px;margin:0 0 8px}
+.gabout ul{margin:0;padding-left:1.3em}
+@media (max-width:520px){.grow button{flex:1 1 100%}}
+</style>
+"""
+GUIDE_JS = r"""<script>
+(function(){
+"use strict";
+var API=__API__, CHIPS=__CHIPS__;
+var $=function(id){return document.getElementById(id)};
+var qEl=$('gq'),goEl=$('ggo'),ansEl=$('gans'),busy=false,catalog=null;
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function safe(u){return typeof u==='string'&&/^https:\/\/mimikaki\.org\//.test(u)}
+function card(x,isTool){
+  var a=el('a','gcard'+(isTool?' tool':''));a.href=x.u;
+  if(!isTool){var m=el('span','m');m.appendChild(el('b',null,x.c||''));if(x.date)m.appendChild(el('span',null,String(x.date).replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日')));a.appendChild(m)}
+  a.appendChild(el('span','t',x.t||''));
+  var d=x.d||'';a.appendChild(el('span','d',isTool||d.length<=92?d:d.slice(0,90)+'…'));
+  var li=el('li');li.appendChild(a);return li;
+}
+function render(s){
+  ansEl.textContent='';
+  var box=el('div','gbox'),q=el('div','gq');q.appendChild(el('span',null,'質問'));q.appendChild(el('strong',null,s.q));box.appendChild(q);
+  if(s.warn)box.appendChild(el('p','gwarn',s.warn));
+  box.appendChild(el('p','gtext'+(s.wait?' wait':''),s.wait?'記事を探しています…':s.body));
+  if(!s.wait){
+    var arts=(s.arts||[]).filter(function(x){return safe(x.u)}),tools=(s.tools||[]).filter(function(x){return safe(x.u)});
+    [[arts,'くわしく読む',false],[tools,'自分の数字で計算する',true]].forEach(function(g){
+      if(!g[0].length)return;var d=el('div');d.appendChild(el('h2',null,g[1]));var ul=el('ul','gcards');g[0].forEach(function(x){ul.appendChild(card(x,g[2]))});d.appendChild(ul);box.appendChild(d);
+    });
+    if(!arts.length&&!tools.length){var p=el('p','gtext');p.appendChild(document.createTextNode('記事は '));var a=el('a',null,'記事一覧');a.href='../articles/';p.appendChild(a);p.appendChild(document.createTextNode(' からも探せます。'));box.appendChild(p)}
+    box.appendChild(el('p','gdisc','AIによる自動回答です。記事の内容をもとに案内しており、個別の投資判断や税金の相談にはお答えできません。投資の判断はご自身でお願いします。'));
+  }
+  ansEl.appendChild(box);
+}
+/* AIにつながらないとき：2文字ずつの一致で探す */
+function grams(s){s=s.normalize('NFKC').toLowerCase().replace(/[\s、。?!｜・「」()【】]/g,'');var g=[];for(var i=0;i<s.length-1;i++){var b=s.slice(i,i+2);if(!/^[ぁ-ん]{2}$/.test(b))g.push(b)}return g}
+function keyword(q,cat){
+  var g=grams(q);if(!g.length)return{arts:[],tools:[]};
+  function score(t,d){var s=0,T=t.normalize('NFKC').toLowerCase(),D=d.normalize('NFKC').toLowerCase();g.forEach(function(b){if(T.indexOf(b)>=0)s+=3;else if(D.indexOf(b)>=0)s+=1});return s/g.length}
+  function top(list,max,min){return list.map(function(x){return[score(x.t,x.d+(x.i||'')),x]}).filter(function(p){return p[0]>=min}).sort(function(a,b){return b[0]-a[0]}).slice(0,max).map(function(p){return p[1]})}
+  return{arts:top(cat.articles,4,0.9),tools:top(cat.tools,2,1.2)};
+}
+function fallback(q,why){
+  return (catalog?Promise.resolve(catalog):fetch('catalog.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){catalog=c;return c}))
+  .then(function(c){var r=keyword(q,c);render({q:q,warn:why,body:r.arts.length||r.tools.length?'質問の言葉に近い記事を並べました。':'質問の言葉に近い記事が見つかりませんでした。言葉を変えて試してください。',arts:r.arts,tools:r.tools})})
+  .catch(function(){render({q:q,warn:why,body:'記事を探せませんでした。時間をおいて試してください。',arts:[],tools:[]})});
+}
+var WHY={slow_down:'続けて質問できる回数を超えました。1分ほど待ってから試してください。いまは言葉の一致で探しました。',daily_you:'今日使える回数に達しました。明日また使えます。いまは言葉の一致で探しました。',daily_all:'今日はAIの利用が上限に達しました。いまは言葉の一致で探しました。'};
+function track(mode){try{if(window.gtag)gtag('event','guide_ask',{mode:mode})}catch(e){}}
+function ask(q){
+  q=q.trim().slice(0,200);
+  if(q.length<2||busy)return;
+  busy=true;goEl.disabled=true;goEl.textContent='探しています';
+  render({q:q,wait:true});
+  var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},45000);
+  fetch(API+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:q}),signal:ctl.signal})
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+  .then(function(x){
+    if(!x.ok||typeof x.j.answer!=='string'){track('keyword');return fallback(q,WHY[x.j&&x.j.error]||'AIにつながらなかったため、言葉の一致で探しました。')}
+    track('ai');render({q:q,body:x.j.answer,arts:x.j.articles,tools:x.j.tools});
+  })
+  .catch(function(){track('keyword');return fallback(q,'AIにつながらなかったため、言葉の一致で探しました。')})
+  .then(function(){clearTimeout(timer);busy=false;goEl.disabled=false;goEl.textContent='記事を探す'});
+}
+$('gform').addEventListener('submit',function(e){e.preventDefault();ask(qEl.value)});
+qEl.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(qEl.value)}});
+CHIPS.forEach(function(c){var b=el('button',null,c);b.type='button';b.addEventListener('click',function(){qEl.value=c;ask(c)});$('gchips').appendChild(b)});
+var pre=new URLSearchParams(location.search).get('q');if(pre)qEl.value=pre.slice(0,200);
+})();
+</script>
+"""
+
+
+def guide_catalog(live, pages, cats):
+    """中継（worker/）とページの予備検索が読む、公開中の記事・まとめ・計算ツールの一覧。"""
+    arts = [{'t': p['title'], 'u': url(p['slug']), 'd': p['description'], 'c': ' '.join(cats[c]['name'] for c in p['categories'] if c in cats) or '記事', 'date': p['date'][:10]} for p in live]
+    byslug = {q['slug']: q for q in pages if q.get('status') == 'publish'}
+    for s in [h[0] for h in HUBS] + ['start-here', 'glossary']:
+        if s in byslug:
+            arts.append({'t': byslug[s]['title'], 'u': url(s), 'd': byslug[s].get('description', ''), 'c': 'まとめ', 'date': ''})
+    tools = []
+    if 'tools' in byslug:
+        for u, x in re.findall(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', byslug['tools']['body'], re.S):
+            parts = [t.strip() for t in html.unescape(re.sub(r'<[^>]+>', '|', x)).split('|') if t.strip()]
+            if len(parts) >= 3 and parts[2].startswith('入れるもの'):
+                tools.append({'t': parts[0], 'd': parts[1], 'i': parts[2], 'u': BASE + u if u.startswith('/') else u})
+    data = {'articles': arts, 'tools': tools}
+    data['version'] = hashlib.sha1(json.dumps(data, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+    return data
+
+
+def guide_html(site, n_articles, n_tools):
+    js = GUIDE_JS.replace('__API__', json.dumps(site['guide_api_url'].rstrip('/'))).replace('__CHIPS__', json.dumps(GUIDE_CHIPS, ensure_ascii=False))
+    return f"""<body class="archive">
+{header(site)}<main class="wrap">
+<nav class="crumbs" aria-label="パンくず"><a href="/">ホーム</a></nav>
+<header class="lhead"><span class="ic big">案</span><div><h1>記事案内</h1><p>知りたいことを文章で入力すると、このサイトの記事{n_articles}本と計算ツール{n_tools}本から、答えの手がかりになるページを案内します。</p></div></header>
+<section class="finder"><form class="gask" id="gform">
+  <label for="gq">質問（200文字まで）</label>
+  <div class="grow"><textarea id="gq" maxlength="200" rows="2" placeholder="例：新NISAは一括と積立、どっちがいい？"></textarea><button class="btn" id="ggo" type="submit">記事を探す</button></div>
+  <div class="gchips" id="gchips" aria-label="質問の例"></div>
+  <p class="gnote">AIが記事の一覧を読んで答えます。使える回数には1日の上限があります。</p>
+</form></section>
+<section id="gans" aria-live="polite"></section>
+<section class="gabout"><h2>記事案内について</h2><ul>
+<li>答えの根拠は、このサイトの記事と計算ツールの説明だけです。AIによる自動回答のため、内容が正確でないことがあります。くわしくはリンク先の記事で確かめてください。</li>
+<li>「この商品を買うべきか」「自分の税金はいくらか」のような個別の判断にはお答えできません。</li>
+<li>入力した質問は、回答を作るために米国Anthropic社のAI（Claude）に送信されます。氏名・口座番号などの個人情報は入力しないでください。取り扱いは<a href="/privacy-policy-2/">プライバシーポリシー</a>をご覧ください。</li>
+</ul></section>
+</main>
+{js}{footer()}"""
 
 
 def sitemap_html(live, site, cats):

@@ -1,0 +1,19 @@
+{
+  // 記事案内の中継。設定の意味は worker/README.md を参照。
+  "name": "mimikaki-guide",
+  "main": "guide.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://mimikaki.org",
+    "CATALOG_URL": "https://mimikaki.org/guide/catalog.json",
+    "MODEL": "claude-opus-5-6",
+    "EFFORT": "low",
+    "PER_IP_DAILY": "10",
+    "DAILY_CAP": "100"
+  },
+  // 1日の回数を数える入れ物。id を書かなければ、最初のデプロイで自動的に作られる。
+  "kv_namespaces": [{ "binding": "QUOTA" }],
+  // 連続送信の制限：同じ接続元から1分に5回まで
+  "ratelimits": [{ "name": "BURST", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+}

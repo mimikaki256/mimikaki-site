@@ -19,6 +19,7 @@
 - 12/31 7:00：housing-loan-credit-first-year → 公開後、税金まとめ（STEP4）にカード。
 
 ## 作業メモ
+- 2026-12-30：記事案内（質問すると記事と計算ツールを案内するページ）を実装。いまはオフ（`guide_api_url` 未設定）。公開には、ユーザーが Claude Console のAPIキーと Cloudflare の設定をする（`worker/README.md`）。本物のAPIでの答えの質は未確認。
 - 2026-12-30：50年ローンの記事を、繰上げ返済・日銀利上げ・頭金の記事からリンク。医療費控除の記事を税金まとめ（STEP4）に追加。
 - 2026-12-29：金の記事を新NISAまとめ（STEP2）とゴールドプラスの記事からリンク。build.py の top_blocks が計算ツールのJS（「i<BIZ」など）をタグと読み、そこから後ろの段落にリンクカードが付かなかったのを修正。
 - 次の短縮候補（長い順・旗艦除く）：rakuten-shareholder-benefit-2026-30th、ideco-optimal-contribution-tax-deductions、high-dividend-vs-index-withdrawal、trust-fee-difference-20-years。

@@ -16,6 +16,7 @@
 - 記事の部品：`tools/helpers.py`（P, H2, TALK, BOX, BARS, EQ, CHECK, TILES, CARD, S, A）。新記事は小さなPythonスクリプトで body を組み立てて JSON に書く（id は既存の最大+1）。
 - 直す前のJSONは `/home/user/work/{スラッグ}_before_{内容}{日付}.json` に保存。直したら、段落数・見出し数・リンク数が意図せず減っていないか比べ、`modified` を日本時間で更新（看板記事のリンク文字だけの修正などは更新しない）。
 - ネットワーク：許可されていないサイトは update_environment で許可をお願いする（回避しない）。
+- 記事案内：`build.py` が毎回 `guide/catalog.json`（公開中の記事・まとめ・計算ツールの一覧）を作る。`content/site.json` に `guide_api_url` があるときだけ `/guide/` のページ・入口・プライバシーポリシーの追記が出る。中継は `worker/`（Cloudflare Workers。APIキーはそこだけ）。直したら `cd worker && npm test`。
 
 ## 2. 毎朝の作業（9:27、スケジュールされたタスク）
 1. ニュース確認（税制改正など最優先があれば、その記事）。
