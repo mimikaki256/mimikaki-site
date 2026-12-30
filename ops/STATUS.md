@@ -16,16 +16,18 @@
 - 1379（NASDAQ100の業種）、1419（iShares）、919（BALQの公式ページが9/8のまま）。
 
 ## 予約済み（確認待ち）
-- 50-year-mortgage-vs-35-year：ユーザーOK→2026-12-30 07:00予約（医療費控除の記事と同じ日）。X紹介も予約リストに。公開後、住宅ローン関連の記事からリンク。
+- 12/31 7:00：housing-loan-credit-first-year → 公開後、税金まとめ（STEP4）にカード。
 
 ## 作業メモ
+- 2026-12-30：50年ローンの記事を、繰上げ返済・日銀利上げ・頭金の記事からリンク。医療費控除の記事を税金まとめ（STEP4）に追加。
 - 2026-12-29：金の記事を新NISAまとめ（STEP2）とゴールドプラスの記事からリンク。build.py の top_blocks が計算ツールのJS（「i<BIZ」など）をタグと読み、そこから後ろの段落にリンクカードが付かなかったのを修正。
-- 次の短縮候補（長い順・旗艦除く）：rakuten-shareholder-benefit-2026-30th、tokutei-account-withholding-choice、kakeibo-20years-easy-budget-management、ideco-optimal-contribution-tax-deductions、high-dividend-vs-index-withdrawal、trust-fee-difference-20-years。
+- 次の短縮候補（長い順・旗艦除く）：rakuten-shareholder-benefit-2026-30th、ideco-optimal-contribution-tax-deductions、high-dividend-vs-index-withdrawal、trust-fee-difference-20-years。
 - 長い記事の要約（毎朝の(a)）はほぼ出尽くした。
 - 2026-12-28：作業環境が入れ替わり、以前の引き継ぎと道具が消えた → ops/ と tools/ をリポジトリに作り直した。
 - 2026-12-28：133記事の「この記事の結論」を3つ・120字以内に短縮（バックアップは作業環境の /home/user/work/backup_concl1228/）。本文の短縮は毎朝2本ずつ。
 
 ## 短縮済み（本文）
+- 12/30：tokutei-account-withholding-choice（19%減・年末の日程を2027年向けに）、kakeibo-20years-easy-budget-management（10%減）
 - 12/29：capital-loss-offset-year-end（締切後の内容に更新・21%減）、nisa-fill-early-taxable-account-switch（12%減。架空の例2人・FAQを図に）
 - mutual-fund-regular-withdrawal（12/28・見本）
 - 12/28：point-investment-vpaypay-muf、stock-bond-balance-funds、dividend-30000-per-month、covered-call-etf-guide、dividend-100man-semi-retirement、crypto-btc-eth-beginner-investing、tsumitate-investment-contribution-power、covered-call-etf-vs-mutual-fund（各20〜22％減・会話は全部残す・tableは図に）
