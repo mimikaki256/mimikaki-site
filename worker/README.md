@@ -22,14 +22,19 @@ Claude API
 1. **APIキーを作る**：Claude Console（platform.claude.com）で APIキーを作り、控える。あわせて月の支出上限を設定しておく。
 2. **Cloudflare のアカウントを作る**（無料プランで足ります）。
 3. **この worker/ をデプロイする**。どちらかの方法で。
-   - 画面から：Cloudflare の Workers で GitHub のリポジトリ `mimikaki-site` をつなぎ、ルートディレクトリを `worker`、デプロイのコマンドを `npx wrangler deploy` にする。
+   - 画面から：Cloudflare の Workers & Pages → Create application → From Git repository → GitHub の `mimikaki-site`。
+     Project name は `mimikaki-guide`、Deploy command は `cd worker && npm ci && npx wrangler deploy`（ルートディレクトリの欄はない）。
+     一覧にリポジトリが出ないときは、GitHub の設定（Applications → Cloudflare Workers and Pages）でアクセスを許可する。
    - パソコンから：`cd worker && npm install && npx wrangler login && npx wrangler deploy`
-4. **APIキーを登録する**：Worker の設定で、シークレット `ANTHROPIC_API_KEY` に 1 のキーを入れる（パソコンからなら `npx wrangler secret put ANTHROPIC_API_KEY`）。
+4. **APIキーを登録する**：Worker の Settings → Variables and secrets（上のほう。Builds の中の同名の欄ではない）で、Secret にチェックを入れて `ANTHROPIC_API_KEY` に 1 のキーを入れる（パソコンからなら `npx wrangler secret put ANTHROPIC_API_KEY`）。
 5. **動作を確かめる**：Worker のURL（`https://mimikaki-guide.〇〇.workers.dev`）をブラウザで開き、`guide relay: ok` と出ればよい。
 6. **サイトにつなぐ**：`content/site.json` に `"guide_api_url": "https://mimikaki-guide.〇〇.workers.dev"` を足して push する。
    これで `/guide/` のページ、トップと記事一覧からの入口、プライバシーポリシーの追記が出ます。
 
 やめるときは `guide_api_url` を消して push します（ページと入口が消えます）。
+
+いまの本番：`https://mimikaki-guide.sunpo-lab.workers.dev`（2026-12-30 公開）。main に push すると Cloudflare が自動で作り直します。
+APIキーには有効期限があります。切れる前に新しいキーを作り、シークレットを入れ替えてください。
 
 ## 設定（wrangler.jsonc の vars）
 
