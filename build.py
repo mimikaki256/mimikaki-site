@@ -785,13 +785,21 @@ var pre=new URLSearchParams(location.search).get('q');if(pre)qEl.value=pre.slice
 """
 
 
+def guide_whole(d):
+    """途中で切れている説明文は、最後の「。」までにする（固定ページの説明は55字で切れているものがある）。"""
+    d = d.strip()
+    if d.endswith(('。', '？', '！')) or '。' not in d:
+        return d
+    return d[:d.rindex('。') + 1]
+
+
 def guide_catalog(live, pages, cats):
     """中継（worker/）とページの予備検索が読む、公開中の記事・まとめ・計算ツールの一覧。"""
     arts = [{'t': p['title'], 'u': url(p['slug']), 'd': p['description'], 'c': ' '.join(cats[c]['name'] for c in p['categories'] if c in cats) or '記事', 'date': p['date'][:10]} for p in live]
     byslug = {q['slug']: q for q in pages if q.get('status') == 'publish'}
     for s in [h[0] for h in HUBS] + ['start-here', 'glossary']:
         if s in byslug:
-            arts.append({'t': byslug[s]['title'], 'u': url(s), 'd': byslug[s].get('description', ''), 'c': 'まとめ', 'date': ''})
+            arts.append({'t': byslug[s]['title'], 'u': url(s), 'd': guide_whole(byslug[s].get('description', '')), 'c': 'まとめ', 'date': ''})
     tools = []
     if 'tools' in byslug:
         for u, x in re.findall(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', byslug['tools']['body'], re.S):
