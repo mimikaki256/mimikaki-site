@@ -72,7 +72,8 @@
   "gold-allocation-how-much-percent",
   "50-year-mortgage-vs-35-year",
   "medical-expense-deduction-self-medication",
-  "housing-loan-credit-first-year"
+  "housing-loan-credit-first-year",
+  "nisa-2027-new-year-checklist"
  ],
  "history": [
   {
@@ -298,6 +299,13 @@
    "key": "q-nas225",
    "id": "2138534081076081055",
    "text": "NASDAQ100と日経225、両方入れるならどっち？\n\n・2本の投資信託に半分ずつ積み立てる\n・2つが入った1本（ナス225）を買う\n\nわが家は今、日経225インデックスを月3万円積み立てていて、ナス225に切り替えようかと考えています。"
+  },
+  {
+   "at": "2027-01-01T07:09:11",
+   "kind": "new",
+   "key": "nisa-2027-new-year-checklist",
+   "id": "2138759396910125075",
+   "text": "【新しい記事】\n新NISA、2027年の年初にやること｜枠の復活・積立設定・成長投資枠の使い方をチェック\n\nhttps://mimikaki.org/nisa-2027-new-year-checklist/"
   }
  ]
 }
