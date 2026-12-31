@@ -53,7 +53,8 @@ def is_chart(st):
     m = SWATCH.search(st)
     if m:
         nums = [int(x) for x in m.groups() if x]
-        if max(nums) <= 24: return True                  # 凡例の色見本・小さな点
+        if max(nums) <= 24 and not ('border-radius:50%' in st and 'margin-top' in st):
+            return True                                  # 凡例の色見本（箇条書きの点は色をそろえる）
     return False
 
 
