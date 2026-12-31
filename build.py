@@ -24,8 +24,9 @@ HUBS = [('covered-call-matome', 'カバードコール', 'カバードコール�
 CAT_ICON = {'nisa': 'N', '投資信託・etf': '投', '節約・家計管理': '家', '投資の基礎知識': '基', 'dividend': '配', 'fire': 'F'}
 CAT_DESC = {'nisa': 'つみたて枠・成長枠の使い方と出口', '投資信託・etf': 'S&P500・オルカン・カバコETFの比較', 'dividend': '高配当・分配金の実例と注意点',
             'fire': '必要な資金と取り崩しの計画', '投資の基礎知識': '税金・金利・しくみをやさしく', '節約・家計管理': '家計簿・保険・株主優待・ポイント'}
-POPULAR = ['investment-results-assets', 'all-country-vs-sp500', 'nisa-tsumitate-growth-frame-how-to-use', 'stock-market-crash-sell-hold-dca',
-           'covered-call-etf-5-comparison', 'fire-required-assets']
+# 2026-12-31：検索でクリックが取れている「実際の記録」の記事を前に出す（CHPY・トリプルNASDAQ）
+POPULAR = ['investment-results-assets', 'chpy-triauto-cfd-investment-results', 'triple-nasdaq100-monthly-10000',
+           'covered-call-etf-5-comparison', 'all-country-vs-sp500', 'nisa-tsumitate-growth-frame-how-to-use']
 CAT_ORDER = ['nisa', '投資信託・etf', 'dividend', 'fire', '投資の基礎知識', '節約・家計管理']
 FOOT = [('start-here', 'はじめての方へ'), ('glossary', '用語集'), ('profile', '運営者プロフィール'), ('articles', '記事一覧'), ('サイトマップ', 'サイトマップ'), ('disclaimer', '免責事項'), ('editorial-policy', '編集方針'),
         ('privacy-policy-2', 'プライバシーポリシー'), ('terms', '利用規約'), ('contact', 'お問い合わせ')]
