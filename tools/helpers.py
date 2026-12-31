@@ -54,7 +54,7 @@ def LC(slug):
     return f'<div class="lc-slot"><a href="https://mimikaki.org/{slug}/">{slug}</a></div>\n'
 def COMPARE(title, items):
     """言葉で比べる図。items: [(名前, 特徴, 向く人・結果)]。スマホでは縦に1列、広い画面では横に並ぶ。"""
-    cols = ['#0d6b58', '#c25b3a', '#2f5d8a', '#8a6a12']
+    cols = ['#0d6b58', '#b0463c', '#2e78aa', '#8a6a12']
     out = ''.join(
         f'<div style="background:#fff;border:2px solid {cols[i % 4]};border-radius:12px;padding:12px 14px">'
         f'<div style="font-size:17px;font-weight:800;color:{cols[i % 4]}">{a}</div>'
