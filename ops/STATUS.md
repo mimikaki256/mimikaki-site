@@ -16,19 +16,21 @@
 - 1379（NASDAQ100の業種）、1419（iShares）、919（BALQの公式ページが9/8のまま）。
 
 ## 予約済み（確認待ち）
-- 12/31 7:00：housing-loan-credit-first-year → 公開後、税金まとめ（STEP4）にカード。
+- 1/3 7:00：investment-review-2026（12/30の数字に更新済み）。
 
 ## 作業メモ
+- 2026-12-31：住宅ローン控除1年目の公開を確認し、税金まとめ（STEP4）にカード。楽天優待の記事を12/28締切後の内容に（タイトル・説明文も変更）。
 - 2026-12-30夜：ユーザーのマネーフォワード（12/30）で、ふり返り記事（1/3公開）と資産公開を年末の数字に更新。資産総額43,405,299円。スペースXが含み益になったため、ふり返りの「個別株は全部含み損」を「ほとんど含み損」に。他13記事の「12月6日時点 約4,271万円」は日付つきのため据え置き。3つの質問はユーザー回答「変わりなし」→本文はそのまま。
 - 2026-12-30：記事案内（質問すると記事と計算ツールを案内するページ `/guide/`）を公開。中継は Cloudflare Workers の `mimikaki-guide`（`https://mimikaki-guide.sunpo-lab.workers.dev`、main への push で自動で作り直される）。モデルは Haiku 5.5・EFFORT medium。APIキー（Console での名前は `mimikaki-guide`）は Cloudflare のシークレットにあり、有効期限は作成から2年（2028年12月ごろ。正確な日付は Console の「キー」で確認）。期限が切れると言葉の一致だけになるので、その前に新しいキーを作ってシークレットを入れ替える。指示文を変えたら、実際に数問たずねて答えの文を確かめること（番号が文に出る・見えない表にふれる、が過去に起きた）。
 - 2026-12-30：50年ローンの記事を、繰上げ返済・日銀利上げ・頭金の記事からリンク。医療費控除の記事を税金まとめ（STEP4）に追加。
 - 2026-12-29：金の記事を新NISAまとめ（STEP2）とゴールドプラスの記事からリンク。build.py の top_blocks が計算ツールのJS（「i<BIZ」など）をタグと読み、そこから後ろの段落にリンクカードが付かなかったのを修正。
-- 次の短縮候補（長い順・旗艦除く）：rakuten-shareholder-benefit-2026-30th、ideco-optimal-contribution-tax-deductions、high-dividend-vs-index-withdrawal、trust-fee-difference-20-years。
+- 次の短縮候補（長い順・旗艦除く）：high-dividend-vs-index-withdrawal、trust-fee-difference-20-years。
 - 長い記事の要約（毎朝の(a)）はほぼ出尽くした。
 - 2026-12-28：作業環境が入れ替わり、以前の引き継ぎと道具が消えた → ops/ と tools/ をリポジトリに作り直した。
 - 2026-12-28：133記事の「この記事の結論」を3つ・120字以内に短縮（バックアップは作業環境の /home/user/work/backup_concl1228/）。本文の短縮は毎朝2本ずつ。
 
 ## 短縮済み（本文）
+- 12/31：rakuten-shareholder-benefit-2026-30th（権利付最終日のあとの内容に書き直し・計算ツールと架空の5人を削除・24%減）、ideco-optimal-contribution-tax-deductions（7%減）
 - 12/30：tokutei-account-withholding-choice（19%減・年末の日程を2027年向けに）、kakeibo-20years-easy-budget-management（10%減）
 - 12/29：capital-loss-offset-year-end（締切後の内容に更新・21%減）、nisa-fill-early-taxable-account-switch（12%減。架空の例2人・FAQを図に）
 - mutual-fund-regular-withdrawal（12/28・見本）
