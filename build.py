@@ -553,7 +553,9 @@ def build(now, include_all=False):
     # トップ
     counts = {c['slug']: sum(1 for p in live if c['slug'] in p['categories']) for c in site['categories']}
     catcards = ''.join(f'<a class="cat" href="/category/{quote(s)}/"><span class="ic">{CAT_ICON.get(s, "・")}</span><span><b>{e(cats[s]["name"])}</b><em>{e(CAT_DESC.get(s, ""))}</em><small>{counts.get(s, 0)}記事</small></span></a>' for s in CAT_ORDER if s in cats)
-    hubcards = ''.join(f'<a class="hub" href="/{quote(s)}/"><span class="badge">まとめ</span><b>{e(t)} ›</b><span class="d">{e(d)}</span></a>' for s, _, t, d in HUBS)
+    # テーマのまとめ4つはカードで、計算ツール集は種類が違うので横長の帯で（デザイン本：グルーピング）
+    hubcards = ''.join(f'<a class="hub" href="/{quote(s)}/"><span class="badge">まとめ</span><b>{e(t)}&nbsp;›</b><span class="d">{e(d)}</span></a>' for s, _, t, d in HUBS if s != 'tools')
+    toolstrip = ''.join(f'<a class="toolstrip" href="/{quote(s)}/"><span class="badge">計算ツール</span><b>{e(t)} ›</b><span class="d">{e(d)}</span></a>' for s, _, t, d in HUBS if s == 'tools')
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': SITE, 'alternateName': '投資夫婦', 'url': BASE + '/', 'inLanguage': 'ja', 'description': site.get('home_description', ''),
            'publisher': publisher, 'potentialAction': {'@type': 'SearchAction', 'target': {'@type': 'EntryPoint', 'urlTemplate': BASE + '/articles/?q={search_term_string}'}, 'query-input': 'required name=search_term_string'}},
           {'@context': 'https://schema.org', **publisher}]
@@ -568,9 +570,9 @@ def build(now, include_all=False):
 </div></section>
 <main class="wrap">
 <h2 class="sec">何をお探しですか？</h2><div class="cats">{catcards}</div>{'<p><a class="btn sub" href="/guide/">文章で質問して探す（記事案内）</a></p>' if GUIDE_ON else ''}
-<h2 class="sec">テーマ別のまとめ</h2><div class="hubs">{hubcards}</div>
+<h2 class="sec">テーマ別のまとめ</h2><div class="hubs">{hubcards}</div>{toolstrip}
 <h2 class="sec">まず読んでほしい記事</h2><div class="pgrid pop">{''.join(card(p, cats) for p in [q for s in POPULAR for q in live if q['slug'] == s])}</div>
-<h2 class="sec">新着記事</h2><div class="pgrid">{''.join(card(p, cats) for p in live[:9])}</div>
+<h2 class="sec">新着記事</h2><div class="pgrid newest">{''.join(card(p, cats) for p in live[:9])}</div>
 <p class="more"><a class="btn sub" href="/articles/">すべての記事を見る（{len(live)}本）</a></p>
 <section class="about-box"><b>このサイトについて</b><p>投資夫婦（FP2級・AFP、投資歴11年）が、新NISA・投資信託・ETFの実際の運用と家計を記録しています。記事は公的な資料と運用会社の公表データで確かめて書いています。詳しくは<a href="/profile/">運営者プロフィール</a>と<a href="/editorial-policy/">編集方針</a>をご覧ください。投資の判断はご自身でお願いします。</p></section>
 {xfollow()}
