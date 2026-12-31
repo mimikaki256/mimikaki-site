@@ -1,4 +1,4 @@
-"""記事内の囲み・帯・背景の色を、4つの役割の色にそろえる。
+"""記事内の囲み・帯・背景の色を4つの役割の色に、角の丸みを2種類にそろえる。
 グラフ（svg）・計算ツール（script）・style の中は触らない。灰色・濃い文字色はそのまま。
 使い方: python3 recolor.py [--write]
 """
@@ -74,7 +74,13 @@ def recolor_style(s):
             stats[(old, new)] += 1
             return m.group(1) + new
         return m.group(0)
-    return PROP.sub(rp, s)
+    s = PROP.sub(rp, s)
+    # 角の丸みも「定型」にそろえる：小さめ 8px・ふつう 12px（999px・50%・4px以下は変えない）
+    def rr(m):
+        n = int(m.group(1)); new = 8 if 5 <= n <= 7 else 12 if 9 <= n <= 16 else n
+        if new != n: stats[(f'radius {n}', f'{new}')] += 1
+        return f'border-radius:{new}px'
+    return re.sub(r'border-radius:\s*(\d+)px(?![\d ])', rr, s)
 
 
 def recolor(body):

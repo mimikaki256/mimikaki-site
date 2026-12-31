@@ -211,6 +211,22 @@ def dims(path):
     return IMG_DIM[f]
 
 
+
+def add_class(tag, cls):
+    """開きタグに class を足す（すでに class があれば後ろに足す）。"""
+    if re.search(r'\sclass="', tag):
+        return re.sub(r'\sclass="([^"]*)"', lambda m: f' class="{m.group(1)} {cls}"', tag, count=1)
+    return tag[:-1] + f' class="{cls}">' if tag.endswith('>') else tag
+
+
+def design_marks(body):
+    """デザイン本の考え方を、表示のときだけ当てる（記事のデータは変えない）。
+    ・「※」で始まる注記は、2行目以降を「※」の後ろにそろえる（突き出し）
+    ・「この記事の結論」の囲みは、ほかの囲みより一段強く見せる"""
+    body = re.sub(r'<p\b[^>]*>(?=\s*※)', lambda m: add_class(m.group(0), 'note-hang'), body)
+    body = re.sub(r'<div\b[^>]*>(?=\s*(?:<[^>]+>\s*){0,2}この記事の結論)', lambda m: add_class(m.group(0), 'concl'), body)
+    return body
+
 def enhance(body, self_slug=None):
     """本文の画像を軽く・遅延読み込みにし、H2に目次用のidをつける。(本文, 目次の項目) を返す。"""
     if self_slug is not None:
@@ -229,6 +245,7 @@ def enhance(body, self_slug=None):
         return t
     body = re.sub(r'<img\b[^>]*>', img, body)
     body = webp(body)
+    body = design_marks(body)
     toc = []
 
     def h2(m):

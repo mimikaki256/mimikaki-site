@@ -90,3 +90,16 @@ footer.site .fx a{display:inline-flex;align-items:center;gap:6px;font-weight:700
 .entry-content h2{margin-top:2.6em!important}
 .entry-content > div[style],.entry-content > figure{margin-top:22px!important;margin-bottom:28px!important}
 @media(max-width:600px){.entry-content{line-height:2.05;letter-spacing:.03em}.entry-content p{margin:0 0 1.8em}}
+/* デザイン本の考え方（2026-12-31） */
+/* 注記「※」の突き出し：2行目以降を「※」の後ろにそろえる */
+.entry-content p.note-hang{padding-left:1.15em;text-indent:-1.15em}
+/* 優先する情報を一段強く：記事の結論の囲み */
+.entry-content .concl{box-shadow:0 2px 10px rgba(13,107,88,.13);background:#eef6f2!important;border:1px solid #cfe3d9!important;border-left:6px solid #0d6b58!important}
+.entry-content .concl > strong:first-child{font-size:18px!important;color:#0d6b58}
+/* 見出しのジャンプ率：本文16pxとの差をはっきりさせる */
+body .entry-content h2,body.single-post .entry-content h2.wp-block-heading,body.single-post h2.wp-block-heading.cc-post-h2,body .entry-content h2.wp-block-heading.mi26-h2{font-size:22.5px!important}
+body .entry-content h3,body.single-post h3.wp-block-heading,body .entry-content h3.mi26-h3{font-size:19px!important}
+@media(max-width:600px){
+  body .entry-content h2,body.single-post .entry-content h2.wp-block-heading,body.single-post h2.wp-block-heading.cc-post-h2,body .entry-content h2.wp-block-heading.mi26-h2{font-size:20.5px!important}
+  body .entry-content h3,body.single-post h3.wp-block-heading,body .entry-content h3.mi26-h3{font-size:18px!important}
+}
