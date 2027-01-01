@@ -104,7 +104,7 @@ T = 'イーサリアム積立は儲かる？毎月1万円を5年11か月続け�
 o = {'id': 2091, 'slug': 'ethereum-bitcoin-tsumitate-results', 'status': 'draft', 'date': '2027-01-01T10:00:00', 'modified': '2027-01-01T10:00:00',
      'title': T, 'seo_title': T, 'head_title': T,
      'description': 'イーサリアムを毎月1万円、2021年2月から71か月積み立てた結果は71万円→約62万円（−13％）、ビットコインは約100万円（＋41％）。始めた年ごとの損益、S&P500との差、月2万円を続ける投資夫婦の実際の残高を公開します。',
-     'categories': ['投資の基礎知識'], 'featured': None, 'body': b}
+     'categories': ['投資の基礎知識'], 'featured': {'src': '/wp-content/uploads/2026/12/ethereum-tsumitate-eyecatch.webp', 'card': '/wp-content/uploads/2026/12/ethereum-tsumitate-eyecatch-768x432.webp', 'w': 1344, 'h': 756, 'alt': 'イーサリアム積立、続けたら儲かる？シーソーにのった金色のコインと紫の結晶を見くらべる夫婦のイラスト'}, 'body': b}
 json.dump(o, open('content/posts/ethereum-bitcoin-tsumitate-results.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 import re
 print(len(re.sub(r'<svg.*?</svg>|<[^>]+>|\s', '', b, flags=re.S)))
