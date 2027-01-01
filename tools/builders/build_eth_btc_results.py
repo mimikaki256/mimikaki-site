@@ -101,7 +101,7 @@ b += f'''<details style="margin:18px 0"><summary>▶ 計算の前提と、参考
 b += '<p class="has-small-font-size">※過去の価格での計算で、将来の結果を約束するものではありません。暗号資産は値動きが大きく、元本保証はありません。購入をすすめる記事ではなく、投資の判断はご自身でお願いします。</p>\n'
 
 T = 'イーサリアム積立は儲かる？毎月1万円を5年11か月続けた結果｜ビットコインとの差と投資夫婦の残高'
-o = {'id': 2091, 'slug': 'ethereum-bitcoin-tsumitate-results', 'status': 'draft', 'date': '2027-01-01T10:00:00', 'modified': '2027-01-01T10:00:00',
+o = {'id': 2091, 'slug': 'ethereum-bitcoin-tsumitate-results', 'status': 'publish', 'date': '2027-01-01T09:30:00', 'modified': '2027-01-01T09:30:00',
      'title': T, 'seo_title': T, 'head_title': T,
      'description': 'イーサリアムを毎月1万円、2021年2月から71か月積み立てた結果は71万円→約62万円（−13％）、ビットコインは約100万円（＋41％）。始めた年ごとの損益、S&P500との差、月2万円を続ける投資夫婦の実際の残高を公開します。',
      'categories': ['投資の基礎知識'], 'featured': {'src': '/wp-content/uploads/2026/12/ethereum-tsumitate-eyecatch.webp', 'card': '/wp-content/uploads/2026/12/ethereum-tsumitate-eyecatch-768x432.webp', 'w': 1344, 'h': 756, 'alt': 'イーサリアム積立、続けたら儲かる？シーソーにのった金色のコインと紫の結晶を見くらべる夫婦のイラスト'}, 'body': b}
