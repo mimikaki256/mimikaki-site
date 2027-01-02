@@ -19,6 +19,7 @@
 - 1/3 7:00：investment-review-2026（12/30の数字に更新済み）。
 
 ## 作業メモ
+- 2027-01-02：675Aの記事の見出しに「675Aと563Aの違い」「NISAは対象外」（検索「563a 675a」5位・「675a nisa」10位）。1/2公開の ideco-receive-lump-sum-or-pension を確認し、FIREまとめ（STEP4）にカード。
 - 2027-01-01：CHPYは積立をやめて全売却する方針（ユーザー）。売却後に数字を聞いて chpy-triauto-cfd-investment-results を「全部売った結果」に書き直す（旗艦なので案を見せてOK後）。資産公開のカードの説明「毎月1万円積立と分配金再投資」も直す。売ったお金は現金で持つ（ユーザー決定）。同時に直す記事：563a-nasdaq100-daily-covered-call、core-satellite-how-much、covered-call-etf-5-comparison、covered-call-etf-guide（2027年1月からの買い方の記述）、covered-call-matome、investment-results-assets、triple-nasdaq100-monthly-10000、nisa-individual-stocks-or-funds。
 - 2027-01-01：2027年の方針の変更を37ページに反映（予約中もふくむ）。一括で買ったあと、約定日と金額が分かれば「年初一括」の記事に実績を足す。
 - 2027-01-01：新記事の下書き ethereum-bitcoin-tsumitate-results（FREDの価格で月1万円×71か月を計算）→ 1/1 公開（ユーザーOK）。アイキャッチ設定済み。作り方は tools/builders/build_eth_btc_results.py。暗号資産の記事・資産公開からリンク済み、Xの予約に追加済み。
@@ -40,6 +41,7 @@
 - 2026-12-28：133記事の「この記事の結論」を3つ・120字以内に短縮（バックアップは作業環境の /home/user/work/backup_concl1228/）。本文の短縮は毎朝2本ずつ。
 
 ## 短縮済み（本文）
+- 1/2：insurance-assets-term-nisa（8%減・tableを図に）、mortgage-prepayment-vs-investment（10%減・重複する表2つとグラフ1つを整理）
 - 1/1：high-dividend-vs-index-withdrawal（7%減・架空の例4→2）、trust-fee-difference-20-years（11%減・架空の例4→2）
 - 12/31：rakuten-shareholder-benefit-2026-30th（権利付最終日のあとの内容に書き直し・計算ツールと架空の5人を削除・24%減）、ideco-optimal-contribution-tax-deductions（7%減）
 - 12/30：tokutei-account-withholding-choice（19%減・年末の日程を2027年向けに）、kakeibo-20years-easy-budget-management（10%減）
