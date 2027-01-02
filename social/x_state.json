@@ -74,7 +74,8 @@
   "medical-expense-deduction-self-medication",
   "housing-loan-credit-first-year",
   "nisa-2027-new-year-checklist",
-  "ethereum-bitcoin-tsumitate-results"
+  "ethereum-bitcoin-tsumitate-results",
+  "ideco-receive-lump-sum-or-pension"
  ],
  "history": [
   {
@@ -321,6 +322,13 @@
    "key": "tip-onestop-invalid",
    "id": "2138835165484900593",
    "text": "【確定申告をすると、ワンストップ特例は無効】\n\n医療費控除や住宅ローン控除の1年目で申告するなら、ワンストップで申請した分も含めて、ふるさと納税を全部書きます。\n\n書き忘れると、5万円の寄附で48,000円分の控除が消えます。"
+  },
+  {
+   "at": "2027-01-02T09:28:40",
+   "kind": "new",
+   "key": "ideco-receive-lump-sum-or-pension",
+   "id": "2139156889535397891",
+   "text": "【新しい記事】\niDeCoの受け取り方は一時金・年金どっちが得？退職所得控除と公的年金等控除で計算\n\nhttps://mimikaki.org/ideco-receive-lump-sum-or-pension/"
   }
  ]
 }
